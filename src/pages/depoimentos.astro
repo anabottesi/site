@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { withBase } from "../utils/url";
 
 const testimonials = [
     {
@@ -79,7 +80,7 @@ const description = "Veja os depoimentos de mulheres que transformaram suas vida
                 <i id="audio-icon" class="fa-solid fa-music text-xl"></i>
             </button>
             <audio id="bg-music" loop preload="auto">
-                <source src="/audios/trilha-acolhedora.mp3" type="audio/mpeg">
+                <source src={withBase("/audios/trilha-acolhedora.mp3")} type="audio/mpeg">
             </audio>
         </div>
 

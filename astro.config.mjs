@@ -4,17 +4,18 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
 
-// Documentação: https://astro.build/config
+
+const site = process.env.SITE_URL || 'https://anabottesi.com.br';
+const base = process.env.BASE_PATH || '/';
+
 export default defineConfig({
-  adapter: vercel(),
-  
+  site,
+  base,
   vite: {
 
     plugins: [tailwindcss()]
   },
 
   integrations: [mdx(), sitemap()],
-  site: 'https://anabottesi.com.br'
 });

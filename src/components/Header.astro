@@ -1,4 +1,5 @@
 ---
+import { withBase } from "../utils/url";
 
 ---
 
@@ -10,7 +11,7 @@
         class="max-w-7xl mx-auto flex justify-between items-center glass rounded-full px-6 py-3 shadow-sm relative z-10"
     >
         <a
-            href="/"
+            href={withBase("/")}
             class="text-xl md:text-2xl font-serif font-bold text-brand-primary"
         >
             Ana <span class="text-brand-text/80">Bottesi</span>
@@ -27,35 +28,35 @@
             <ul class="hidden md:flex gap-6 text-sm font-medium">
                 <li>
                     <a
-                        href="/#sobre"
+                        href={withBase("/#sobre")}
                         class="hover:text-brand-primary transition-colors"
                         >Sobre</a
                     >
                 </li>
                 <li>
                     <a
-                        href="/#especialidades"
+                        href={withBase("/#especialidades")}
                         class="hover:text-brand-primary transition-colors"
                         >Especialidades</a
                     >
                 </li>
                 <li>
                     <a
-                        href="/blog"
+                        href={withBase("/blog")}
                         class="hover:text-brand-primary transition-colors"
                         >Blog</a
                     >
                 </li>
                 <li>
                     <a
-                        href="/depoimentos"
+                        href={withBase("/depoimentos")}
                         class="hover:text-brand-primary transition-colors"
                         >Feedbacks</a
                     >
                 </li>
                 <li>
                     <a
-                        href="/#contato"
+                        href={withBase("/#contato")}
                         class="hover:text-brand-primary transition-colors"
                         >Contato</a
                     >
@@ -136,35 +137,35 @@
         >
             <li>
                 <a
-                    href="/#sobre"
+                    href={withBase("/#sobre")}
                     class="mobile-nav-link hover:text-brand-secondary transition-colors"
                     >Sobre</a
                 >
             </li>
             <li>
                 <a
-                    href="/#especialidades"
+                    href={withBase("/#especialidades")}
                     class="mobile-nav-link hover:text-brand-secondary transition-colors"
                     >Especialidades</a
                 >
             </li>
             <li>
                 <a
-                    href="/blog"
+                    href={withBase("/blog")}
                     class="mobile-nav-link hover:text-brand-secondary transition-colors"
                     >Blog</a
                 >
             </li>
             <li>
                 <a
-                    href="/depoimentos"
+                    href={withBase("/depoimentos")}
                     class="mobile-nav-link hover:text-brand-secondary transition-colors"
                     >Feedbacks</a
                 >
             </li>
             <li>
                 <a
-                    href="/#contato"
+                    href={withBase("/#contato")}
                     class="mobile-nav-link hover:text-brand-secondary transition-colors"
                     >Contato</a
                 >

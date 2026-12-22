@@ -1,31 +1,36 @@
 ---
-import { getCollection, getEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { withBase } from "../../utils/url";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 
-export const prerender = false;
-
-const { slug } = Astro.params;
-if (!slug) return Astro.redirect("/404");
-
-const post = await getEntry("posts", slug);
-
-if (!post) {
-    return Astro.redirect("/404");
+export async function getStaticPaths() {
+    const now = new Date();
+    const posts = await getCollection("posts");
+    return posts
+        .filter((post) => post.data.publishDate <= now)
+        .map((post) => ({
+            params: { slug: post.slug },
+            props: { post },
+        }));
 }
 
-const now = new Date();
-if (post.data.publishDate > now) {
-    return Astro.redirect("/404");
+interface Props {
+    post: CollectionEntry<"posts">;
 }
+
+const { post } = Astro.props;
 
 const { Content } = await post.render();
 
-const highlightedTitle = post.data.title.replace(
-    new RegExp(`(${post.data.tags?.[0]})`, "gi"),
-    '<span class="title-highlight">$1</span>',
-);
+const firstTag = post.data.tags?.[0];
+const highlightedTitle = firstTag
+    ? post.data.title.replace(
+          new RegExp(`(${firstTag})`, "gi"),
+          '<span class="title-highlight">$1</span>',
+      )
+    : post.data.title;
 ---
 
 
@@ -63,7 +68,7 @@ const highlightedTitle = post.data.title.replace(
                 post.data.image && (
                     <div class="rounded-3xl overflow-hidden mb-16 aspect-video shadow-2xl">
                         <img
-                            src={post.data.image}
+                            src={withBase(post.data.image)}
                             alt={post.data.title}
                             class="w-full h-full object-cover"
                         />
@@ -178,7 +183,7 @@ const highlightedTitle = post.data.title.replace(
             >
                 <span class="text-4xl mb-6 block">🦋</span>
                 <h3 class="text-3xl font-bold mb-4">Gostou do conteúdo?</h3>
-                <a href="/links" class="btn-primary"> Agende uma sessão </a>
+                <a href={withBase("/links")} class="btn-primary"> Agende uma sessão </a>
             </div>
         </article>
     </main>

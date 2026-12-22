@@ -3,1746 +3,1747 @@ import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import logo from "../assets/profissional/logo.webp";
 import abstractBg from "../assets/profissional/banner02.webp";
+import { withBase } from "../utils/url";
 ---
 
 <Layout
-    title="Manual do Site | Ana Bottesi"
-    description="Documentação e guia de uso do site institucional."
+	title="Manual do Site | Ana Bottesi"
+	description="Documentação e guia de uso do site institucional."
 >
-    <main
-        class="min-h-screen py-10 md:py-20 relative overflow-hidden bg-slate-50"
-        style={`background-image: url(${abstractBg.src}); background-size: cover; background-position: center; background-attachment: fixed;`}
-    >
-        <!-- Overlay suave para legibilidade -->
-        <div class="absolute inset-0 bg-slate-50/90 pointer-events-none"></div>
-        <!-- Borboletas do Manual -->
-        <div
-            class="absolute inset-0 pointer-events-none"
-            id="manual-butterfly-container"
-        >
-        </div>
+	<main
+		class="min-h-screen py-10 md:py-20 relative overflow-hidden bg-slate-50"
+		style={`background-image: url(${abstractBg.src}); background-size: cover; background-position: center; background-attachment: fixed;`}
+	>
+		<!-- Overlay suave para legibilidade -->
+		<div class="absolute inset-0 bg-slate-50/90 pointer-events-none"></div>
+		<!-- Borboletas do Manual -->
+		<div
+			class="absolute inset-0 pointer-events-none"
+			id="manual-butterfly-container"
+		>
+		</div>
 
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Cabeçalho do Manual -->
-            <div
-                class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
-            >
-                <div class="flex items-center gap-4 mb-6">
-                    <div class="w-16 h-16">
-                        <img
-                            src={logo.src}
-                            alt="Logo Ana Bottesi"
-                            class="w-full h-full object-contain"
-                        />
-                    </div>
-                    <div>
-                        <h1
-                            class="text-3xl md:text-4xl font-serif font-bold text-brand-text"
-                        >
-                            Manual do Site
-                        </h1>
-                        <p class="text-brand-text/60 mt-1">
-                            Guia administrativo e técnico - Ana Bottesi
-                            Psicanalista
-                        </p>
-                    </div>
-                </div>
-                <div class="prose prose-slate max-w-none text-brand-text/80">
-                    <p class="lead text-lg">
-                        Olá, Ana! Este é o manual oficial do seu novo site. Aqui
-                        você encontra todas as informações sobre como ele
-                        funciona, como seus pacientes interagem com ele e dados
-                        técnicos importantes para a manutenção futura.
-                    </p>
-                    <p
-                        class="text-sm bg-blue-50 text-blue-800 p-4 rounded-xl border border-blue-100"
-                    >
-                        <strong>Dica:</strong> Salve este link nos seus favoritos
-                        para consultar sempre que precisar. Esta página é oculta e
-                        não aparece no menu principal do site.
-                    </p>
-                </div>
-            </div>
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+			<!-- Cabeçalho do Manual -->
+			<div
+				class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
+			>
+				<div class="flex items-center gap-4 mb-6">
+					<div class="w-16 h-16">
+						<img
+							src={logo.src}
+							alt="Logo Ana Bottesi"
+							class="w-full h-full object-contain"
+						/>
+					</div>
+					<div>
+						<h1
+							class="text-3xl md:text-4xl font-serif font-bold text-brand-text"
+						>
+							Manual do Site
+						</h1>
+						<p class="text-brand-text/60 mt-1">
+							Guia administrativo e técnico - Ana Bottesi
+							Psicanalista
+						</p>
+					</div>
+				</div>
+				<div class="prose prose-slate max-w-none text-brand-text/80">
+					<p class="lead text-lg">
+						Olá, Ana! Este é o manual oficial do seu novo site. Aqui
+						você encontra todas as informações sobre como ele
+						funciona, como seus pacientes interagem com ele e dados
+						técnicos importantes para a manutenção futura.
+					</p>
+					<p
+						class="text-sm bg-blue-50 text-blue-800 p-4 rounded-xl border border-blue-100"
+					>
+						<strong>Dica:</strong> Salve este link nos seus favoritos
+						para consultar sempre que precisar. Esta página é oculta e
+						não aparece no menu principal do site.
+					</p>
+				</div>
+			</div>
 
-            <!-- Guia de Edição Rápida (NOVO) -->
-            <div
-                class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
-            >
-                <h2
-                    class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
-                >
-                    <span
-                        class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 flex items-center justify-center text-xs md:text-sm"
-                        >✏️</span
-                    >
-                    <span class="flex-1">Guia de Edição Rápida</span>
-                </h2>
-                <p class="text-brand-text/70 mb-6">
-                    Para facilitar sua vida, aqui está um mapa de onde cada
-                    informação importante do seu site "mora" nos arquivos.
-                    Quando você quiser solicitar uma alteração, pode usar esta
-                    referência:
-                </p>
+			<!-- Guia de Edição Rápida (NOVO) -->
+			<div
+				class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
+			>
+				<h2
+					class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
+				>
+					<span
+						class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 flex items-center justify-center text-xs md:text-sm"
+						>✏️</span
+					>
+					<span class="flex-1">Guia de Edição Rápida</span>
+				</h2>
+				<p class="text-brand-text/70 mb-6">
+					Para facilitar sua vida, aqui está um mapa de onde cada
+					informação importante do seu site "mora" nos arquivos.
+					Quando você quiser solicitar uma alteração, pode usar esta
+					referência:
+				</p>
 
-                <div
-                    class="rounded-2xl border border-slate-100 overflow-hidden"
-                >
-                    <!-- Tabela para Desktop -->
-                    <div class="hidden md:block">
-                        <table class="w-full text-left text-sm">
-                            <thead
-                                class="bg-slate-50 text-brand-text/60 uppercase tracking-widest text-[10px] font-bold"
-                            >
-                                <tr>
-                                    <th class="px-6 py-4"
-                                        >O que você quer mudar</th
-                                    >
-                                    <th class="px-6 py-4">Componente/Arquivo</th
-                                    >
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                <tr>
-                                    <td
-                                        class="px-6 py-4 font-bold text-brand-text"
-                                        >Frase de Impacto Inicial</td
-                                    >
-                                    <td class="px-6 py-4 text-brand-text/60"
-                                        >Hero.astro</td
-                                    >
-                                </tr>
-                                <tr>
-                                    <td
-                                        class="px-6 py-4 font-bold text-brand-text"
-                                        >Texto "Sobre Mim"</td
-                                    >
-                                    <td class="px-6 py-4 text-brand-text/60"
-                                        >About.astro</td
-                                    >
-                                </tr>
-                                <tr>
-                                    <td
-                                        class="px-6 py-4 font-bold text-brand-text"
-                                        >Serviços e Especialidades</td
-                                    >
-                                    <td class="px-6 py-4 text-brand-text/60"
-                                        >Specialties.astro</td
-                                    >
-                                </tr>
-                                <tr>
-                                    <td
-                                        class="px-6 py-4 font-bold text-brand-text"
-                                        >Seus Depoimentos</td
-                                    >
-                                    <td class="px-6 py-4 text-brand-text/60"
-                                        >Testimonials.astro</td
-                                    >
-                                </tr>
-                                <tr>
-                                    <td
-                                        class="px-6 py-4 font-bold text-brand-text"
-                                        >E-mail e Localização</td
-                                    >
-                                    <td class="px-6 py-4 text-brand-text/60"
-                                        >Contact.astro / Footer.astro</td
-                                    >
-                                </tr>
-                                <tr>
-                                    <td
-                                        class="px-6 py-4 font-bold text-brand-text"
-                                        >Artigos do Blog</td
-                                    >
-                                    <td class="px-6 py-4 text-brand-text/60"
-                                        >Pasta: src/content/posts</td
-                                    >
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+				<div
+					class="rounded-2xl border border-slate-100 overflow-hidden"
+				>
+					<!-- Tabela para Desktop -->
+					<div class="hidden md:block">
+						<table class="w-full text-left text-sm">
+							<thead
+								class="bg-slate-50 text-brand-text/60 uppercase tracking-widest text-[10px] font-bold"
+							>
+								<tr>
+									<th class="px-6 py-4"
+										>O que você quer mudar</th
+									>
+									<th class="px-6 py-4">Componente/Arquivo</th
+									>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-slate-100">
+								<tr>
+									<td
+										class="px-6 py-4 font-bold text-brand-text"
+										>Frase de Impacto Inicial</td
+									>
+									<td class="px-6 py-4 text-brand-text/60"
+										>Hero.astro</td
+									>
+								</tr>
+								<tr>
+									<td
+										class="px-6 py-4 font-bold text-brand-text"
+										>Texto "Sobre Mim"</td
+									>
+									<td class="px-6 py-4 text-brand-text/60"
+										>About.astro</td
+									>
+								</tr>
+								<tr>
+									<td
+										class="px-6 py-4 font-bold text-brand-text"
+										>Serviços e Especialidades</td
+									>
+									<td class="px-6 py-4 text-brand-text/60"
+										>Specialties.astro</td
+									>
+								</tr>
+								<tr>
+									<td
+										class="px-6 py-4 font-bold text-brand-text"
+										>Seus Depoimentos</td
+									>
+									<td class="px-6 py-4 text-brand-text/60"
+										>Testimonials.astro</td
+									>
+								</tr>
+								<tr>
+									<td
+										class="px-6 py-4 font-bold text-brand-text"
+										>E-mail e Localização</td
+									>
+									<td class="px-6 py-4 text-brand-text/60"
+										>Contact.astro / Footer.astro</td
+									>
+								</tr>
+								<tr>
+									<td
+										class="px-6 py-4 font-bold text-brand-text"
+										>Artigos do Blog</td
+									>
+									<td class="px-6 py-4 text-brand-text/60"
+										>Pasta: src/content/posts</td
+									>
+								</tr>
+							</tbody>
+						</table>
+					</div>
 
-                    <!-- Listagem para Mobile -->
-                    <div class="md:hidden divide-y divide-slate-100">
-                        <div
-                            class="p-4 bg-white flex justify-between items-center gap-4"
-                        >
-                            <span class="text-xs font-bold text-brand-text"
-                                >Frase de Impacto</span
-                            >
-                            <span
-                                class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
-                                >Hero.astro</span
-                            >
-                        </div>
-                        <div
-                            class="p-4 bg-white flex justify-between items-center gap-4"
-                        >
-                            <span class="text-xs font-bold text-brand-text"
-                                >Texto "Sobre Mim"</span
-                            >
-                            <span
-                                class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
-                                >About.astro</span
-                            >
-                        </div>
-                        <div
-                            class="p-4 bg-white flex justify-between items-center gap-4"
-                        >
-                            <span class="text-xs font-bold text-brand-text"
-                                >Serviços</span
-                            >
-                            <span
-                                class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
-                                >Specialties.astro</span
-                            >
-                        </div>
-                        <div
-                            class="p-4 bg-white flex justify-between items-center gap-4"
-                        >
-                            <span class="text-xs font-bold text-brand-text"
-                                >Depoimentos</span
-                            >
-                            <span
-                                class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
-                                >Testimonials.astro</span
-                            >
-                        </div>
-                        <div
-                            class="p-4 bg-white flex justify-between items-center gap-4"
-                        >
-                            <span class="text-xs font-bold text-brand-text"
-                                >Contato/Rodapé</span
-                            >
-                            <span
-                                class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
-                                >Contact / Footer</span
-                            >
-                        </div>
-                        <div
-                            class="p-4 bg-white flex justify-between items-center gap-4"
-                        >
-                            <span class="text-xs font-bold text-brand-text"
-                                >Artigos Blog</span
-                            >
-                            <span
-                                class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
-                                >src/content/posts</span
-                            >
-                        </div>
-                    </div>
-                </div>
-            </div>
+					<!-- Listagem para Mobile -->
+					<div class="md:hidden divide-y divide-slate-100">
+						<div
+							class="p-4 bg-white flex justify-between items-center gap-4"
+						>
+							<span class="text-xs font-bold text-brand-text"
+								>Frase de Impacto</span
+							>
+							<span
+								class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
+								>Hero.astro</span
+							>
+						</div>
+						<div
+							class="p-4 bg-white flex justify-between items-center gap-4"
+						>
+							<span class="text-xs font-bold text-brand-text"
+								>Texto "Sobre Mim"</span
+							>
+							<span
+								class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
+								>About.astro</span
+							>
+						</div>
+						<div
+							class="p-4 bg-white flex justify-between items-center gap-4"
+						>
+							<span class="text-xs font-bold text-brand-text"
+								>Serviços</span
+							>
+							<span
+								class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
+								>Specialties.astro</span
+							>
+						</div>
+						<div
+							class="p-4 bg-white flex justify-between items-center gap-4"
+						>
+							<span class="text-xs font-bold text-brand-text"
+								>Depoimentos</span
+							>
+							<span
+								class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
+								>Testimonials.astro</span
+							>
+						</div>
+						<div
+							class="p-4 bg-white flex justify-between items-center gap-4"
+						>
+							<span class="text-xs font-bold text-brand-text"
+								>Contato/Rodapé</span
+							>
+							<span
+								class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
+								>Contact / Footer</span
+							>
+						</div>
+						<div
+							class="p-4 bg-white flex justify-between items-center gap-4"
+						>
+							<span class="text-xs font-bold text-brand-text"
+								>Artigos Blog</span
+							>
+							<span
+								class="text-[10px] bg-slate-100 px-2 py-1 rounded text-brand-text/60"
+								>src/content/posts</span
+							>
+						</div>
+					</div>
+				</div>
+			</div>
 
-            <!-- Como o Site Funciona -->
-            <div
-                class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
-            >
-                <h2
-                    class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
-                >
-                    <span
-                        class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 flex items-center justify-center text-xs md:text-sm"
-                        >1</span
-                    >
-                    <span class="flex-1">A Experiência do Paciente</span>
-                </h2>
-                <div class="space-y-6 text-brand-text/70">
-                    <div>
-                        <h3 class="font-bold text-brand-text text-lg mb-2">
-                            📌 Objetivo Principal
-                        </h3>
-                        <p>
-                            Seu site funciona como um <span
-                                class="font-semibold text-brand-accent"
-                                >Funil de Conversão</span
-                            >. Ele foi desenhado não apenas para ser bonito, mas
-                            para guiar o visitante em uma jornada emocional:
-                        </p>
-                        <ul class="list-disc pl-5 mt-2 space-y-1">
-                            <li>
-                                <strong>Topo (Hero/Sobre):</strong> Cria conexão e
-                                empatia ("Eu entendo sua dor").
-                            </li>
-                            <li>
-                                <strong>Meio (Especialidades/Blog):</strong> Mostra
-                                autoridade e solução ("Eu sei como te ajudar").
-                            </li>
-                            <li>
-                                <strong>Fundo (Contato):</strong> Facilita a ação
-                                ("Vamos conversar").
-                            </li>
-                        </ul>
-                    </div>
+			<!-- Como o Site Funciona -->
+			<div
+				class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
+			>
+				<h2
+					class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
+				>
+					<span
+						class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 flex items-center justify-center text-xs md:text-sm"
+						>1</span
+					>
+					<span class="flex-1">A Experiência do Paciente</span>
+				</h2>
+				<div class="space-y-6 text-brand-text/70">
+					<div>
+						<h3 class="font-bold text-brand-text text-lg mb-2">
+							📌 Objetivo Principal
+						</h3>
+						<p>
+							Seu site funciona como um <span
+								class="font-semibold text-brand-accent"
+								>Funil de Conversão</span
+							>. Ele foi desenhado não apenas para ser bonito, mas
+							para guiar o visitante em uma jornada emocional:
+						</p>
+						<ul class="list-disc pl-5 mt-2 space-y-1">
+							<li>
+								<strong>Topo (Hero/Sobre):</strong> Cria conexão e
+								empatia ("Eu entendo sua dor").
+							</li>
+							<li>
+								<strong>Meio (Especialidades/Blog):</strong> Mostra
+								autoridade e solução ("Eu sei como te ajudar").
+							</li>
+							<li>
+								<strong>Fundo (Contato):</strong> Facilita a ação
+								("Vamos conversar").
+							</li>
+						</ul>
+					</div>
 
-                    <div class="border-t border-slate-100 pt-6"></div>
+					<div class="border-t border-slate-100 pt-6"></div>
 
-                    <div>
-                        <h3 class="font-bold text-brand-text text-lg mb-2">
-                            💬 O "Botão Mágico" do WhatsApp
-                        </h3>
-                        <p>
-                            Você notará que em várias partes do site
-                            (especialmente nas Especialidades), quando a pessoa
-                            clica em "Entender como tratar", ela não vai direto
-                            para o WhatsApp perdida.
-                        </p>
-                        <p class="mt-2">O site faz duas coisas:</p>
-                        <ol class="list-decimal pl-5 mt-2 space-y-1">
-                            <li>
-                                Rola suavemente até o formulário de contato.
-                            </li>
-                            <li>
-                                <strong>Preenche automaticamente</strong> o assunto
-                                ("Psicanálise") e a mensagem ("Gostaria de saber sobre...").
-                            </li>
-                        </ol>
-                        <p class="mt-2 text-sm italic">
-                            Isso aumenta a chance da pessoa realmente enviar a
-                            mensagem, pois reduz o esforço dela de ter que
-                            pensar no que escrever.
-                        </p>
-                    </div>
+					<div>
+						<h3 class="font-bold text-brand-text text-lg mb-2">
+							💬 O "Botão Mágico" do WhatsApp
+						</h3>
+						<p>
+							Você notará que em várias partes do site
+							(especialmente nas Especialidades), quando a pessoa
+							clica em "Entender como tratar", ela não vai direto
+							para o WhatsApp perdida.
+						</p>
+						<p class="mt-2">O site faz duas coisas:</p>
+						<ol class="list-decimal pl-5 mt-2 space-y-1">
+							<li>
+								Rola suavemente até o formulário de contato.
+							</li>
+							<li>
+								<strong>Preenche automaticamente</strong> o assunto
+								("Psicanálise") e a mensagem ("Gostaria de saber sobre...").
+							</li>
+						</ol>
+						<p class="mt-2 text-sm italic">
+							Isso aumenta a chance da pessoa realmente enviar a
+							mensagem, pois reduz o esforço dela de ter que
+							pensar no que escrever.
+						</p>
+					</div>
 
-                    <div class="border-t border-slate-100 pt-6"></div>
+					<div class="border-t border-slate-100 pt-6"></div>
 
-                    <div>
-                        <h3 class="font-bold text-brand-text text-lg mb-2">
-                            📝 Formulário Inteligente
-                        </h3>
-                        <p>
-                            Quando alguém preenche o formulário no final da
-                            página:
-                        </p>
-                        <ul class="list-disc pl-5 mt-2 space-y-1">
-                            <li>O site monta uma mensagem organizada.</li>
-                            <li>Abre o WhatsApp da pessoa (web ou app).</li>
-                            <li>Envia tudo pronto para o seu número.</li>
-                        </ul>
-                        <p class="mt-2">
-                            Você receberá: Nome, E-mail, Assunto e a Mensagem,
-                            tudo estruturado.
-                        </p>
-                    </div>
-                </div>
-            </div>
+					<div>
+						<h3 class="font-bold text-brand-text text-lg mb-2">
+							📝 Formulário Inteligente
+						</h3>
+						<p>
+							Quando alguém preenche o formulário no final da
+							página:
+						</p>
+						<ul class="list-disc pl-5 mt-2 space-y-1">
+							<li>O site monta uma mensagem organizada.</li>
+							<li>Abre o WhatsApp da pessoa (web ou app).</li>
+							<li>Envia tudo pronto para o seu número.</li>
+						</ul>
+						<p class="mt-2">
+							Você receberá: Nome, E-mail, Assunto e a Mensagem,
+							tudo estruturado.
+						</p>
+					</div>
+				</div>
+			</div>
 
-            <!-- Coletando Avaliações -->
-            <div
-                class="relative overflow-hidden rounded-3xl bg-white border border-brand-primary/10 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.04)] p-8 md:p-12 mb-8"
-            >
-                <div class="relative">
-                    <div class="flex items-center gap-4 mb-8">
-                        <span
-                            class="w-9 h-9 shrink-0 rounded-xl bg-brand-primary/5 flex items-center justify-center text-brand-primary text-xs font-bold tracking-wide"
-                            >2</span
-                        >
-                        <h2
-                            class="text-xl md:text-2xl font-bold text-brand-text"
-                        >
-                            Aumentando sua Autoridade
-                        </h2>
-                    </div>
+			<!-- Coletando Avaliações -->
+			<div
+				class="relative overflow-hidden rounded-3xl bg-white border border-brand-primary/10 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.04)] p-8 md:p-12 mb-8"
+			>
+				<div class="relative">
+					<div class="flex items-center gap-4 mb-8">
+						<span
+							class="w-9 h-9 shrink-0 rounded-xl bg-brand-primary/5 flex items-center justify-center text-brand-primary text-xs font-bold tracking-wide"
+							>2</span
+						>
+						<h2
+							class="text-xl md:text-2xl font-bold text-brand-text"
+						>
+							Aumentando sua Autoridade
+						</h2>
+					</div>
 
-                    <div class="max-w-2xl">
-                        <h3
-                            class="text-base font-semibold text-brand-text mb-3 flex items-center gap-2"
-                        >
-                            <span class="text-brand-primary">★</span>
-                            Avaliações no Google
-                        </h3>
-                        <p class="text-sm text-brand-text/60 leading-relaxed mb-2">
-                            Avaliações positivas são fundamentais para
-                            passar confiança a novos pacientes. Criei um
-                            link direto para facilitar esse processo.
-                        </p>
-                        <p class="text-sm text-brand-text/60 leading-relaxed mb-6">
-                            Sempre que finalizar um processo de análise ou
-                            receber um feedback positivo, envie este link
-                            para o paciente e peça gentilmente uma
-                            avaliação:
-                        </p>
-                    </div>
+					<div class="max-w-2xl">
+						<h3
+							class="text-base font-semibold text-brand-text mb-3 flex items-center gap-2"
+						>
+							<span class="text-brand-primary">★</span>
+							Avaliações no Google
+						</h3>
+						<p class="text-sm text-brand-text/60 leading-relaxed mb-2">
+							Avaliações positivas são fundamentais para
+							passar confiança a novos pacientes. Criei um
+							link direto para facilitar esse processo.
+						</p>
+						<p class="text-sm text-brand-text/60 leading-relaxed mb-6">
+							Sempre que finalizar um processo de análise ou
+							receber um feedback positivo, envie este link
+							para o paciente e peça gentilmente uma
+							avaliação:
+						</p>
+					</div>
 
-                    <div
-                        class="flex items-center gap-4 bg-brand-primary/[0.03] rounded-2xl border border-brand-primary/10 px-5 py-4"
-                    >
-                        <div class="flex-1 min-w-0">
-                            <p
-                                class="text-[10px] uppercase tracking-[0.2em] text-brand-text/30 font-semibold mb-1.5"
-                            >
-                                Link de avaliação
-                            </p>
-                            <p
-                                class="font-mono text-sm text-brand-primary truncate"
-                            >
-                                https://g.page/r/CZzg4B41VhRREAE/review
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <button
-                                onclick="copyReviewLink()"
-                                class="p-2.5 rounded-xl text-brand-text/40 hover:text-brand-primary hover:bg-brand-primary/5 transition-all"
-                                title="Copiar link"
-                            >
-                                <svg
-                                    class="w-5 h-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="1.5"
-                                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                                    />
-                                </svg>
-                            </button>
-                            <a
-                                href="https://g.page/r/CZzg4B41VhRREAE/review"
-                                target="_blank"
-                                class="p-2.5 rounded-xl text-brand-text/40 hover:text-brand-primary hover:bg-brand-primary/5 transition-all"
-                                title="Abrir link"
-                            >
-                                <svg
-                                    class="w-5 h-5"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="1.5"
-                                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                                    />
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-                <!-- Google Search Console (NOVO) -->
-                <div
-                    class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
-                >
-                    <h2
-                        class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
-                    >
-                        <span
-                            class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 flex items-center justify-center text-xs md:text-sm"
-                            >3</span
-                        >
-                        <span class="flex-1">Sua Visibilidade no Google</span>
-                    </h2>
-                    <div class="space-y-6 text-brand-text/70">
-                        <div>
-                            <h3 class="font-bold text-brand-text text-lg mb-2">
-                                🔍 Google Search Console
-                            </h3>
-                            <p class="mb-4">
-                                Acabamos de configurar uma ferramenta poderosa
-                                no seu site chamada <strong
-                                    >Google Search Console</strong
-                                >. Mas o que isso significa na prática?
-                            </p>
-                            <p class="mb-4">
-                                Pense nele como um "raio-X" de como o Google
-                                enxerga o seu consultório digital. Com ele
-                                ativado, nós (e o Google) conseguimos:
-                            </p>
-                            <ul class="list-disc pl-5 mt-2 space-y-2">
-                                <li>
-                                    <strong>Ser Encontrada:</strong> Avisar ao Google
-                                    oficialmente que seu site existe e pedir para
-                                    ele ler suas páginas.
-                                </li>
-                                <li>
-                                    <strong>Entender seu Público:</strong> Saber exatamente
-                                    quais palavras as pessoas digitaram para te encontrar
-                                    (ex: "psicanalista ansiedade", "terapia online").
-                                </li>
-                                <li>
-                                    <strong>Monitorar a Saúde:</strong> Receber alertas
-                                    se houver algum erro no site que esteja impedindo
-                                    as pessoas de te acharem.
-                                </li>
-                            </ul>
-                            <p
-                                class="mt-4 bg-brand-secondary/10 p-4 rounded-xl text-brand-primary font-medium"
-                            >
-                                ✨ Tudo isso já está configurado tecnicamente.
-                                Com o tempo, esses dados ajudarão a melhorar
-                                ainda mais o seu posicionamento nas pesquisas.
-                            </p>
-                        </div>
+					<div
+						class="flex items-center gap-4 bg-brand-primary/[0.03] rounded-2xl border border-brand-primary/10 px-5 py-4"
+					>
+						<div class="flex-1 min-w-0">
+							<p
+								class="text-[10px] uppercase tracking-[0.2em] text-brand-text/30 font-semibold mb-1.5"
+							>
+								Link de avaliação
+							</p>
+							<p
+								class="font-mono text-sm text-brand-primary truncate"
+							>
+								https://g.page/r/CZzg4B41VhRREAE/review
+							</p>
+						</div>
+						<div class="flex items-center gap-1.5">
+							<button
+								onclick="copyReviewLink()"
+								class="p-2.5 rounded-xl text-brand-text/40 hover:text-brand-primary hover:bg-brand-primary/5 transition-all"
+								title="Copiar link"
+							>
+								<svg
+									class="w-5 h-5"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.5"
+										d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+									/>
+								</svg>
+							</button>
+							<a
+								href="https://g.page/r/CZzg4B41VhRREAE/review"
+								target="_blank"
+								class="p-2.5 rounded-xl text-brand-text/40 hover:text-brand-primary hover:bg-brand-primary/5 transition-all"
+								title="Abrir link"
+							>
+								<svg
+									class="w-5 h-5"
+									fill="none"
+									stroke="currentColor"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="1.5"
+										d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+									/>
+								</svg>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+				<!-- Google Search Console (NOVO) -->
+				<div
+					class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
+				>
+					<h2
+						class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
+					>
+						<span
+							class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 flex items-center justify-center text-xs md:text-sm"
+							>3</span
+						>
+						<span class="flex-1">Sua Visibilidade no Google</span>
+					</h2>
+					<div class="space-y-6 text-brand-text/70">
+						<div>
+							<h3 class="font-bold text-brand-text text-lg mb-2">
+								🔍 Google Search Console
+							</h3>
+							<p class="mb-4">
+								Acabamos de configurar uma ferramenta poderosa
+								no seu site chamada <strong
+									>Google Search Console</strong
+								>. Mas o que isso significa na prática?
+							</p>
+							<p class="mb-4">
+								Pense nele como um "raio-X" de como o Google
+								enxerga o seu consultório digital. Com ele
+								ativado, nós (e o Google) conseguimos:
+							</p>
+							<ul class="list-disc pl-5 mt-2 space-y-2">
+								<li>
+									<strong>Ser Encontrada:</strong> Avisar ao Google
+									oficialmente que seu site existe e pedir para
+									ele ler suas páginas.
+								</li>
+								<li>
+									<strong>Entender seu Público:</strong> Saber exatamente
+									quais palavras as pessoas digitaram para te encontrar
+									(ex: "psicanalista ansiedade", "terapia online").
+								</li>
+								<li>
+									<strong>Monitorar a Saúde:</strong> Receber alertas
+									se houver algum erro no site que esteja impedindo
+									as pessoas de te acharem.
+								</li>
+							</ul>
+							<p
+								class="mt-4 bg-brand-secondary/10 p-4 rounded-xl text-brand-primary font-medium"
+							>
+								✨ Tudo isso já está configurado tecnicamente.
+								Com o tempo, esses dados ajudarão a melhorar
+								ainda mais o seu posicionamento nas pesquisas.
+							</p>
+						</div>
 
-                        <div class="border-t border-slate-100 pt-6"></div>
+						<div class="border-t border-slate-100 pt-6"></div>
 
-                        <div>
-                            <h3 class="font-bold text-brand-text text-lg mb-2">
-                                📊 Google Analytics 4 (GA4)
-                            </h3>
-                            <p class="mb-4">
-                                Também instalamos o <strong
-                                    >Google Analytics</strong
-                                >, que é o "contador de visitas" oficial do
-                                Google. Enquanto o Search Console vê como o
-                                Google te acha, o Analytics vê <strong
-                                    >o que as pessoas fazem</strong
-                                >
-                                quando chegam no seu site.
-                            </p>
+						<div>
+							<h3 class="font-bold text-brand-text text-lg mb-2">
+								📊 Google Analytics 4 (GA4)
+							</h3>
+							<p class="mb-4">
+								Também instalamos o <strong
+									>Google Analytics</strong
+								>, que é o "contador de visitas" oficial do
+								Google. Enquanto o Search Console vê como o
+								Google te acha, o Analytics vê <strong
+									>o que as pessoas fazem</strong
+								>
+								quando chegam no seu site.
+							</p>
 
-                            <div
-                                class="bg-amber-50 rounded-xl p-5 border border-amber-100 flex gap-4 text-sm text-amber-900"
-                            >
-                                <span class="text-2xl">⚠️</span>
-                                <div>
-                                    <strong
-                                        >Importante sobre o Início da Coleta:</strong
-                                    >
-                                    <p class="mt-1">
-                                        É normal ver um aviso dizendo que a
-                                        "coleta de dados não está ativa" nas
-                                        primeiras horas. O Google leva de <strong
-                                            >24 a 48 horas</strong
-                                        > para reconhecer a nova instalação e começar
-                                        a mostrar os primeiros gráficos. Não se preocupe,
-                                        a parte técnica já está 100% pronta!
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+							<div
+								class="bg-amber-50 rounded-xl p-5 border border-amber-100 flex gap-4 text-sm text-amber-900"
+							>
+								<span class="text-2xl">⚠️</span>
+								<div>
+									<strong
+										>Importante sobre o Início da Coleta:</strong
+									>
+									<p class="mt-1">
+										É normal ver um aviso dizendo que a
+										"coleta de dados não está ativa" nas
+										primeiras horas. O Google leva de <strong
+											>24 a 48 horas</strong
+										> para reconhecer a nova instalação e começar
+										a mostrar os primeiros gráficos. Não se preocupe,
+										a parte técnica já está 100% pronta!
+									</p>
+								</div>
+							</div>
+						</div>
 
-                        <div class="border-t border-slate-100 pt-6"></div>
+						<div class="border-t border-slate-100 pt-6"></div>
 
-                        <div>
-                            <h3 class="font-bold text-brand-text text-lg mb-2">
-                                🗺️ O Mapa do Seu Site (Sitemap)
-                            </h3>
-                            <p class="mb-4">
-                                Para garantir que o Google encontre todas as
-                                suas páginas rapidamente, configuramos um "mapa"
-                                automático que avisa ele sempre que você criar
-                                algo novo.
-                            </p>
-                            <p class="mb-4">
-                                Se você estiver acessando o painel do Google
-                                Search Console e ele pedir o <strong
-                                    >Sitemap</strong
-                                >, basta copiar e colar este endereço exato:
-                            </p>
-                            <div
-                                class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-4"
-                            >
-                                <code
-                                    class="font-mono text-brand-primary text-sm font-bold bg-white px-2 py-1 rounded border border-slate-200"
-                                    >sitemap-index.xml</code
-                                >
-                                <span
-                                    class="text-xs text-brand-text/50 uppercase tracking-widest font-semibold"
-                                    >Copiar este link</span
-                                >
-                            </div>
-                            <p class="text-xs text-brand-text/60 mt-2">
-                                *Este arquivo é gerado automaticamente pelo
-                                sistema, você não precisa fazer nada.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+						<div>
+							<h3 class="font-bold text-brand-text text-lg mb-2">
+								🗺️ O Mapa do Seu Site (Sitemap)
+							</h3>
+							<p class="mb-4">
+								Para garantir que o Google encontre todas as
+								suas páginas rapidamente, configuramos um "mapa"
+								automático que avisa ele sempre que você criar
+								algo novo.
+							</p>
+							<p class="mb-4">
+								Se você estiver acessando o painel do Google
+								Search Console e ele pedir o <strong
+									>Sitemap</strong
+								>, basta copiar e colar este endereço exato:
+							</p>
+							<div
+								class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-4"
+							>
+								<code
+									class="font-mono text-brand-primary text-sm font-bold bg-white px-2 py-1 rounded border border-slate-200"
+									>sitemap-index.xml</code
+								>
+								<span
+									class="text-xs text-brand-text/50 uppercase tracking-widest font-semibold"
+									>Copiar este link</span
+								>
+							</div>
+							<p class="text-xs text-brand-text/60 mt-2">
+								*Este arquivo é gerado automaticamente pelo
+								sistema, você não precisa fazer nada.
+							</p>
+						</div>
+					</div>
+				</div>
 
-                <!-- Configuração de Robôs (Novo) -->
-                <div
-                    class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
-                >
-                    <div class="flex items-center gap-4 mb-6">
-                        <div
-                            class="w-12 h-12 bg-brand-secondary/10 rounded-full flex items-center justify-center text-brand-primary text-2xl"
-                        >
-                            🤖
-                        </div>
-                        <h2 class="text-2xl font-bold text-brand-primary">
-                            Permissão para Robôs (Robots.txt)
-                        </h2>
-                    </div>
+				<!-- Configuração de Robôs (Novo) -->
+				<div
+					class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
+				>
+					<div class="flex items-center gap-4 mb-6">
+						<div
+							class="w-12 h-12 bg-brand-secondary/10 rounded-full flex items-center justify-center text-brand-primary text-2xl"
+						>
+							🤖
+						</div>
+						<h2 class="text-2xl font-bold text-brand-primary">
+							Permissão para Robôs (Robots.txt)
+						</h2>
+					</div>
 
-                    <div class="space-y-4 text-brand-text/70">
-                        <p>
-                            Além do Sitemap, configuramos um arquivo chamado <strong
-                                >robots.txt</strong
-                            >. Ele funciona como o porteiro do seu site: diz aos
-                            robôs de busca (como o do Google) onde eles podem
-                            entrar e o que devem ignorar.
-                        </p>
-                        <p>
-                            Já deixamos configurado para <strong
-                                >permitir o acesso total</strong
-                            > do Google a todas as páginas importantes e indicamos
-                            automaticamente onde está o Sitemap. Você não precisa
-                            se preocupar com isso!
-                        </p>
-                    </div>
-                </div>
+					<div class="space-y-4 text-brand-text/70">
+						<p>
+							Além do Sitemap, configuramos um arquivo chamado <strong
+								>robots.txt</strong
+							>. Ele funciona como o porteiro do seu site: diz aos
+							robôs de busca (como o do Google) onde eles podem
+							entrar e o que devem ignorar.
+						</p>
+						<p>
+							Já deixamos configurado para <strong
+								>permitir o acesso total</strong
+							> do Google a todas as páginas importantes e indicamos
+							automaticamente onde está o Sitemap. Você não precisa
+							se preocupar com isso!
+						</p>
+					</div>
+				</div>
 
-                <!-- Gestão do Blog (Novo) -->
-                <div
-                    class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
-                >
-                    <h2
-                        class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
-                    >
-                        <span
-                            class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 flex items-center justify-center text-xs md:text-sm"
-                            >4</span
-                        >
-                        <span class="flex-1">Área do Blog</span>
-                    </h2>
+				<!-- Gestão do Blog (Novo) -->
+				<div
+					class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
+				>
+					<h2
+						class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
+					>
+						<span
+							class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 flex items-center justify-center text-xs md:text-sm"
+							>4</span
+						>
+						<span class="flex-1">Área do Blog</span>
+					</h2>
 
-                    <div class="space-y-6 text-brand-text/70">
-                        <p>
-                            O Blog é uma ferramenta essencial para atrair novas
-                            pacientes através de conteúdo relevante. Atualmente,
-                            seu site conta com artigos estrategicamente escritos
-                            para gerar identificação e autoridade.
-                        </p>
+					<div class="space-y-6 text-brand-text/70">
+						<p>
+							O Blog é uma ferramenta essencial para atrair novas
+							pacientes através de conteúdo relevante. Atualmente,
+							seu site conta com artigos estrategicamente escritos
+							para gerar identificação e autoridade.
+						</p>
 
-                        <div
-                            class="bg-brand-secondary/5 rounded-2xl p-6 border border-brand-secondary/20"
-                        >
-                            <h3
-                                class="font-bold text-brand-primary mb-4 text-lg"
-                            >
-                                📚 Artigos Disponíveis:
-                            </h3>
-                            <ul class="space-y-4">
-                                <li class="flex items-start gap-3">
-                                    <span class="text-xl mt-1">🌸</span>
-                                    <div>
-                                        <strong class="block text-brand-text"
-                                            >Dependência Emocional: O Caminho
-                                            para o Resgate da Autoestima</strong
-                                        >
-                                        <span class="text-sm"
-                                            >Aborda a busca por validação
-                                            externa e como a psicanálise ajuda a
-                                            reconstruir a força interna.</span
-                                        >
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-xl mt-1">🧖‍♀️</span>
-                                    <div>
-                                        <strong class="block text-brand-text"
-                                            >O Peso do Silencioso: A Exaustão
-                                            Emocional na Mulher Moderna</strong
-                                        >
-                                        <span class="text-sm"
-                                            >Explica o burnout emocional
-                                            feminino e a carga mental invisível.</span
-                                        >
-                                    </div>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="text-xl mt-1">🦋</span>
-                                    <div>
-                                        <strong class="block text-brand-text"
-                                            >A importância do autoconhecimento
-                                            na jornada feminina</strong
-                                        >
-                                        <span class="text-sm"
-                                            >Focado em como a psicanálise ajuda
-                                            mulheres a se redescobrirem e saírem
-                                            do casulo.</span
-                                        >
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
+						<div
+							class="bg-brand-secondary/5 rounded-2xl p-6 border border-brand-secondary/20"
+						>
+							<h3
+								class="font-bold text-brand-primary mb-4 text-lg"
+							>
+								📚 Artigos Disponíveis:
+							</h3>
+							<ul class="space-y-4">
+								<li class="flex items-start gap-3">
+									<span class="text-xl mt-1">🌸</span>
+									<div>
+										<strong class="block text-brand-text"
+											>Dependência Emocional: O Caminho
+											para o Resgate da Autoestima</strong
+										>
+										<span class="text-sm"
+											>Aborda a busca por validação
+											externa e como a psicanálise ajuda a
+											reconstruir a força interna.</span
+										>
+									</div>
+								</li>
+								<li class="flex items-start gap-3">
+									<span class="text-xl mt-1">🧖‍♀️</span>
+									<div>
+										<strong class="block text-brand-text"
+											>O Peso do Silencioso: A Exaustão
+											Emocional na Mulher Moderna</strong
+										>
+										<span class="text-sm"
+											>Explica o burnout emocional
+											feminino e a carga mental invisível.</span
+										>
+									</div>
+								</li>
+								<li class="flex items-start gap-3">
+									<span class="text-xl mt-1">🦋</span>
+									<div>
+										<strong class="block text-brand-text"
+											>A importância do autoconhecimento
+											na jornada feminina</strong
+										>
+										<span class="text-sm"
+											>Focado em como a psicanálise ajuda
+											mulheres a se redescobrirem e saírem
+											do casulo.</span
+										>
+									</div>
+								</li>
+							</ul>
+						</div>
 
-                        <div
-                            class="bg-blue-50 border border-blue-100 rounded-xl p-6 flex flex-col md:flex-row items-center gap-6"
-                        >
-                            <div class="flex-1">
-                                <h3 class="font-bold text-blue-900 mb-2">
-                                    Quer publicar novos artigos?
-                                </h3>
-                                <p class="text-blue-800/80 text-sm mb-4">
-                                    Para manter a qualidade técnica, o design
-                                    impecável e a performance do site, a
-                                    publicação de novos conteúdos é feita
-                                    diretamente pela nossa equipe de
-                                    desenvolvimento.
-                                </p>
-                                <p class="text-blue-800/80 text-sm">
-                                    Basta enviar o texto (com título e imagem
-                                    sugerida, se tiver) para a <strong
-                                        >Alpha Code</strong
-                                    >, que cuidaremos de toda a otimização de
-                                    SEO, formatação e publicação para você.
-                                </p>
-                            </div>
-                            <a
-                                href="https://wa.me/5521999064502"
-                                target="_blank"
-                                class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors whitespace-nowrap shadow-sm"
-                            >
-                                Solicitar Novo Artigo
-                            </a>
-                        </div>
-                    </div>
-                </div>
+						<div
+							class="bg-blue-50 border border-blue-100 rounded-xl p-6 flex flex-col md:flex-row items-center gap-6"
+						>
+							<div class="flex-1">
+								<h3 class="font-bold text-blue-900 mb-2">
+									Quer publicar novos artigos?
+								</h3>
+								<p class="text-blue-800/80 text-sm mb-4">
+									Para manter a qualidade técnica, o design
+									impecável e a performance do site, a
+									publicação de novos conteúdos é feita
+									diretamente pela nossa equipe de
+									desenvolvimento.
+								</p>
+								<p class="text-blue-800/80 text-sm">
+									Basta enviar o texto (com título e imagem
+									sugerida, se tiver) para a <strong
+										>Alpha Code</strong
+									>, que cuidaremos de toda a otimização de
+									SEO, formatação e publicação para você.
+								</p>
+							</div>
+							<a
+								href="https://wa.me/5521999064502"
+								target="_blank"
+								class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors whitespace-nowrap shadow-sm"
+							>
+								Solicitar Novo Artigo
+							</a>
+						</div>
+					</div>
+				</div>
 
-                <!-- Acesso ao E-mail (NOVO) -->
-                <div
-                    class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
-                >
-                    <div class="flex items-center gap-4 mb-6">
-                        <div
-                            class="w-12 h-12 shrink-0 bg-green-50 rounded-full flex items-center justify-center text-green-600 text-2xl"
-                        >
-                            📧
-                        </div>
-                        <h2
-                            class="text-xl md:text-2xl font-bold text-brand-primary flex-1"
-                        >
-                            <span
-                                class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 inline-flex items-center justify-center text-xs md:text-sm mr-2 align-middle"
-                                >5</span
-                            >
-                            Acesso ao E-mail Profissional
-                        </h2>
-                    </div>
+				<!-- Acesso ao E-mail (NOVO) -->
+				<div
+					class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
+				>
+					<div class="flex items-center gap-4 mb-6">
+						<div
+							class="w-12 h-12 shrink-0 bg-green-50 rounded-full flex items-center justify-center text-green-600 text-2xl"
+						>
+							📧
+						</div>
+						<h2
+							class="text-xl md:text-2xl font-bold text-brand-primary flex-1"
+						>
+							<span
+								class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 inline-flex items-center justify-center text-xs md:text-sm mr-2 align-middle"
+								>5</span
+							>
+							Acesso ao E-mail Profissional
+						</h2>
+					</div>
 
-                    <div class="space-y-6 text-brand-text/70">
-                        <p>
-                            Para garantir a separação entre sua vida pessoal e
-                            profissional, criamos um e-mail exclusivo para
-                            receber os contatos do site. Todas as mensagens
-                            enviadas através do formulário, e-mail direto ou
-                            links do site chegarão aqui.
-                        </p>
+					<div class="space-y-6 text-brand-text/70">
+						<p>
+							Para garantir a separação entre sua vida pessoal e
+							profissional, criamos um e-mail exclusivo para
+							receber os contatos do site. Todas as mensagens
+							enviadas através do formulário, e-mail direto ou
+							links do site chegarão aqui.
+						</p>
 
-                        <div
-                            class="bg-slate-800 text-slate-200 rounded-2xl p-6 shadow-lg relative overflow-hidden"
-                        >
-                            <div class="absolute top-10 right-0 p-4 opacity-10">
-                                <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="100"
-                                    height="100"
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                    ><path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"
-                                    ></path></svg
-                                >
-                            </div>
+						<div
+							class="bg-slate-800 text-slate-200 rounded-2xl p-6 shadow-lg relative overflow-hidden"
+						>
+							<div class="absolute top-10 right-0 p-4 opacity-10">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="100"
+									height="100"
+									viewBox="0 0 24 24"
+									fill="currentColor"
+									><path
+										d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z"
+									></path></svg
+								>
+							</div>
 
-                            <h3
-                                class="text-white font-bold text-lg mb-4 border-b border-slate-700 pb-2"
-                            >
-                                🔐 Credenciais de Acesso
-                            </h3>
+							<h3
+								class="text-white font-bold text-lg mb-4 border-b border-slate-700 pb-2"
+							>
+								🔐 Credenciais de Acesso
+							</h3>
 
-                            <div class="grid md:grid-cols-2 gap-6">
-                                <div>
-                                    <span
-                                        class="block text-xs uppercase tracking-wider text-slate-400 mb-1"
-                                        >E-mail (Login)</span
-                                    >
-                                    <div class="flex items-center gap-2">
-                                        <code
-                                            class="text-white font-mono text-lg"
-                                            >contatoanabottesi@gmail.com</code
-                                        >
-                                    </div>
-                                </div>
-                                <div>
-                                    <span
-                                        class="block text-xs uppercase tracking-wider text-slate-400 mb-1"
-                                        >Senha Segura</span
-                                    >
-                                    <div class="flex items-center gap-2">
-                                        <div
-                                            class="bg-green-500/10 text-green-400 px-3 py-2 rounded-lg border border-green-500/20 text-xs font-bold uppercase tracking-widest flex items-center gap-2"
-                                        >
-                                            <span>🔒</span> Privada e Atualizada
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+							<div class="grid md:grid-cols-2 gap-6">
+								<div>
+									<span
+										class="block text-xs uppercase tracking-wider text-slate-400 mb-1"
+										>E-mail (Login)</span
+									>
+									<div class="flex items-center gap-2">
+										<code
+											class="text-white font-mono text-lg"
+											>contatoanabottesi@gmail.com</code
+										>
+									</div>
+								</div>
+								<div>
+									<span
+										class="block text-xs uppercase tracking-wider text-slate-400 mb-1"
+										>Senha Segura</span
+									>
+									<div class="flex items-center gap-2">
+										<div
+											class="bg-green-500/10 text-green-400 px-3 py-2 rounded-lg border border-green-500/20 text-xs font-bold uppercase tracking-widest flex items-center gap-2"
+										>
+											<span>🔒</span> Privada e Atualizada
+										</div>
+									</div>
+								</div>
+							</div>
 
-                            <div
-                                class="mt-6 pt-4 border-t border-slate-700 text-slate-400 text-xs leading-relaxed"
-                            >
-                                <p class="mb-3">
-                                    <strong>Nota de Segurança:</strong> Por questões
-                                    de segurança, as credenciais de acesso foram ocultadas
-                                    desta documentação pública após sua atualização
-                                    pessoal.
-                                </p>
-                                <a
-                                    href="https://gmail.com"
-                                    target="_blank"
-                                    class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-bold transition-colors text-sm"
-                                >
-                                    Acessar Gmail Agora ↗
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+							<div
+								class="mt-6 pt-4 border-t border-slate-700 text-slate-400 text-xs leading-relaxed"
+							>
+								<p class="mb-3">
+									<strong>Nota de Segurança:</strong> Por questões
+									de segurança, as credenciais de acesso foram ocultadas
+									desta documentação pública após sua atualização
+									pessoal.
+								</p>
+								<a
+									href="https://gmail.com"
+									target="_blank"
+									class="inline-flex items-center gap-2 text-white bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-bold transition-colors text-sm"
+								>
+									Acessar Gmail Agora ↗
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
 
-                <!-- Humanização e Inclusão (NOVO 20/02/2026) -->
-                <div
-                    class="bg-brand-secondary/5 rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/20 relative overflow-hidden"
-                >
-                    <div class="relative z-10">
-                        <h2
-                            class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
-                        >
-                            <span
-                                class="w-8 h-8 shrink-0 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs md:text-sm"
-                                >6</span
-                            >
-                            <span class="flex-1"
-                                >Humanização e Inclusão (Nova Copy)</span
-                            >
-                        </h2>
-                        <div class="space-y-6 text-brand-text/80">
-                            <div>
-                                <h3
-                                    class="font-bold text-brand-text text-lg mb-2"
-                                >
-                                    🌸 O que mudou hoje (20/02/2026)?
-                                </h3>
-                                <p class="mb-4">
-                                    Realizamos uma atualização profunda na
-                                    narrativa do seu site para torná-lo ainda
-                                    mais <strong>acolhedor e inclusivo</strong>.
-                                    O objetivo é que cada mulher que acesse se
-                                    sinta vista e segura.
-                                </p>
-                                <ul class="list-disc pl-5 mt-2 space-y-3">
-                                    <li>
-                                        <strong>Nova Tipografia:</strong> Substituímos
-                                        as fontes por uma combinação mais elegante
-                                        e artesanal (Cormorant Garamond para títulos),
-                                        que remete ao cuidado e à escuta psicanalítica.
-                                    </li>
-                                    <li>
-                                        <strong>Copy Humanizada:</strong> Os textos
-                                        agora falam em 1ª pessoa ("meu trabalho",
-                                        "meu consultório"), criando uma ponte direta
-                                        entre você e a paciente.
-                                    </li>
-                                    <li>
-                                        <strong>Inclusão Afirmativa:</strong> Adicionamos
-                                        termos que acolhem explicitamente a diversidade
-                                        (mulheres cis, trans, lésbicas e bissexuais),
-                                        sinalizando que seu consultório é um espaço
-                                        seguro livre de rótulos.
-                                    </li>
-                                    <li>
-                                        <strong
-                                            >SEO Técnico para Diversidade:</strong
-                                        > Configuramos meta tags invisíveis que avisam
-                                        ao Google que seu site é especializado em
-                                        acolhimento LGBTQIAPN+ e diversidade de gênero.
-                                    </li>
-                                </ul>
-                                <div
-                                    class="mt-6 p-4 bg-white rounded-xl border border-brand-primary/10 italic text-sm text-brand-primary"
-                                >
-                                    "Aqui, você não será rotulada. Será
-                                    acolhida." — Esta frase agora guia a seção
-                                    Sobre, reforçando seu posicionamento ético e
-                                    empático.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+				<!-- Humanização e Inclusão (NOVO 20/02/2026) -->
+				<div
+					class="bg-brand-secondary/5 rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/20 relative overflow-hidden"
+				>
+					<div class="relative z-10">
+						<h2
+							class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
+						>
+							<span
+								class="w-8 h-8 shrink-0 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs md:text-sm"
+								>6</span
+							>
+							<span class="flex-1"
+								>Humanização e Inclusão (Nova Copy)</span
+							>
+						</h2>
+						<div class="space-y-6 text-brand-text/80">
+							<div>
+								<h3
+									class="font-bold text-brand-text text-lg mb-2"
+								>
+									🌸 O que mudou hoje (20/02/2026)?
+								</h3>
+								<p class="mb-4">
+									Realizamos uma atualização profunda na
+									narrativa do seu site para torná-lo ainda
+									mais <strong>acolhedor e inclusivo</strong>.
+									O objetivo é que cada mulher que acesse se
+									sinta vista e segura.
+								</p>
+								<ul class="list-disc pl-5 mt-2 space-y-3">
+									<li>
+										<strong>Nova Tipografia:</strong> Substituímos
+										as fontes por uma combinação mais elegante
+										e artesanal (Cormorant Garamond para títulos),
+										que remete ao cuidado e à escuta psicanalítica.
+									</li>
+									<li>
+										<strong>Copy Humanizada:</strong> Os textos
+										agora falam em 1ª pessoa ("meu trabalho",
+										"meu consultório"), criando uma ponte direta
+										entre você e a paciente.
+									</li>
+									<li>
+										<strong>Inclusão Afirmativa:</strong> Adicionamos
+										termos que acolhem explicitamente a diversidade
+										(mulheres cis, trans, lésbicas e bissexuais),
+										sinalizando que seu consultório é um espaço
+										seguro livre de rótulos.
+									</li>
+									<li>
+										<strong
+											>SEO Técnico para Diversidade:</strong
+										> Configuramos meta tags invisíveis que avisam
+										ao Google que seu site é especializado em
+										acolhimento LGBTQIAPN+ e diversidade de gênero.
+									</li>
+								</ul>
+								<div
+									class="mt-6 p-4 bg-white rounded-xl border border-brand-primary/10 italic text-sm text-brand-primary"
+								>
+									"Aqui, você não será rotulada. Será
+									acolhida." — Esta frase agora guia a seção
+									Sobre, reforçando seu posicionamento ético e
+									empático.
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 
-                <!-- Nova Identidade e Acolhimento (23/02/2026) -->
-                <div
-                    class="bg-brand-primary/5 rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/20 relative overflow-hidden"
-                >
-                    <div class="relative z-10">
-                        <h2
-                            class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
-                        >
-                            <span
-                                class="w-8 h-8 shrink-0 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs md:text-sm"
-                                >7</span
-                            >
-                            <span class="flex-1"
-                                >Acolhimento e Leveza Visual (Atualização
-                                23/02/2026 às 14:57)</span
-                            >
-                        </h2>
-                        <div class="space-y-6 text-brand-text/80">
-                            <div>
-                                <h3
-                                    class="font-bold text-brand-text text-lg mb-2"
-                                >
-                                    🌿 Refinamento da Mensagem e Design
-                                </h3>
-                                <p class="mb-4">
-                                    Nesta atualização, focamos em deixar o
-                                    impacto inicial do site mais <strong
-                                        >suave, acolhedor e menos rígido</strong
-                                    >, alinhando a estética visual à
-                                    profundidade da escuta psicanalítica.
-                                </p>
-                                <ul class="list-disc pl-5 mt-2 space-y-3">
-                                    <li>
-                                        <strong>Nova Fonte (Nunito):</strong> Introduzimos
-                                        uma tipografia sans-serif mais leve e convidativa
-                                        para os títulos, substituindo o visual anterior
-                                        por algo mais orgânico.
-                                    </li>
-                                    <li>
-                                        <strong>Título Principal (Hero):</strong
-                                        > Atualizamos a frase de impacto para <em
-                                            >"Você não precisa dar conta de tudo
-                                            sozinha"</em
-                                        >, focando diretamente no alívio e na
-                                        parceria terapêutica.
-                                    </li>
-                                    <li>
-                                        <strong
-                                            >Narrativa de Priorização:</strong
-                                        > O subtítulo agora destaca a importância
-                                        de <em
-                                            >reconstruir a autoestima e se
-                                            priorizar</em
-                                        >, ressoando com os desejos profundos
-                                        das pacientes.
-                                    </li>
-                                    <li>
-                                        <strong
-                                            >Apresentação Simplificada:</strong
-                                        > O bloco "Sobre" foi limpo para uma apresentação
-                                        mais direta e calorosa, removendo excessos
-                                        e focando no convite ao olhar para si.
-                                    </li>
-                                    <li>
-                                        <strong>Rodapé Institucional:</strong> Padronizamos
-                                        as informações profissionais para incluir
-                                        o atendimento nacional e a localização em
-                                        São Paulo, reforçando a autoridade e o alcance.
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+				<!-- Nova Identidade e Acolhimento (23/02/2026) -->
+				<div
+					class="bg-brand-primary/5 rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/20 relative overflow-hidden"
+				>
+					<div class="relative z-10">
+						<h2
+							class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
+						>
+							<span
+								class="w-8 h-8 shrink-0 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs md:text-sm"
+								>7</span
+							>
+							<span class="flex-1"
+								>Acolhimento e Leveza Visual (Atualização
+								23/02/2026 às 14:57)</span
+							>
+						</h2>
+						<div class="space-y-6 text-brand-text/80">
+							<div>
+								<h3
+									class="font-bold text-brand-text text-lg mb-2"
+								>
+									🌿 Refinamento da Mensagem e Design
+								</h3>
+								<p class="mb-4">
+									Nesta atualização, focamos em deixar o
+									impacto inicial do site mais <strong
+										>suave, acolhedor e menos rígido</strong
+									>, alinhando a estética visual à
+									profundidade da escuta psicanalítica.
+								</p>
+								<ul class="list-disc pl-5 mt-2 space-y-3">
+									<li>
+										<strong>Nova Fonte (Nunito):</strong> Introduzimos
+										uma tipografia sans-serif mais leve e convidativa
+										para os títulos, substituindo o visual anterior
+										por algo mais orgânico.
+									</li>
+									<li>
+										<strong>Título Principal (Hero):</strong
+										> Atualizamos a frase de impacto para <em
+											>"Você não precisa dar conta de tudo
+											sozinha"</em
+										>, focando diretamente no alívio e na
+										parceria terapêutica.
+									</li>
+									<li>
+										<strong
+											>Narrativa de Priorização:</strong
+										> O subtítulo agora destaca a importância
+										de <em
+											>reconstruir a autoestima e se
+											priorizar</em
+										>, ressoando com os desejos profundos
+										das pacientes.
+									</li>
+									<li>
+										<strong
+											>Apresentação Simplificada:</strong
+										> O bloco "Sobre" foi limpo para uma apresentação
+										mais direta e calorosa, removendo excessos
+										e focando no convite ao olhar para si.
+									</li>
+									<li>
+										<strong>Rodapé Institucional:</strong> Padronizamos
+										as informações profissionais para incluir
+										o atendimento nacional e a localização em
+										São Paulo, reforçando a autoridade e o alcance.
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
 
-                <!-- Dados Técnicos -->
-                <div
-                    class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
-                >
-                    <h2
-                        class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
-                    >
-                        <span
-                            class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 flex items-center justify-center text-xs md:text-sm"
-                            >8</span
-                        >
-                        <span class="flex-1"
-                            >Área Técnica (Para Desenvolvedores)</span
-                        >
-                    </h2>
-                    <div class="space-y-6 text-brand-text/70">
-                        <p>
-                            Caso no futuro você precise contratar outro
-                            profissional para dar manutenção ou expandir o site,
-                            entregue estas informações a ele:
-                        </p>
+				<!-- Dados Técnicos -->
+				<div
+					class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
+				>
+					<h2
+						class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
+					>
+						<span
+							class="w-8 h-8 shrink-0 rounded-full bg-brand-secondary/20 flex items-center justify-center text-xs md:text-sm"
+							>8</span
+						>
+						<span class="flex-1"
+							>Área Técnica (Para Desenvolvedores)</span
+						>
+					</h2>
+					<div class="space-y-6 text-brand-text/70">
+						<p>
+							Caso no futuro você precise contratar outro
+							profissional para dar manutenção ou expandir o site,
+							entregue estas informações a ele:
+						</p>
 
-                        <div class="grid md:grid-cols-2 gap-4">
-                            <div
-                                class="bg-slate-50 p-4 rounded-xl border border-slate-200"
-                            >
-                                <h4
-                                    class="font-bold text-brand-text text-sm uppercase tracking-wider mb-2"
-                                >
-                                    Repositório de Código
-                                </h4>
-                                <p class="text-sm mb-3">
-                                    Onde "mora" o código-fonte do seu site.
-                                </p>
-                                <a
-                                    href="https://github.com/WalaceRamosdev/anabottesi"
-                                    target="_blank"
-                                    class="text-brand-primary font-bold hover:underline break-all text-sm"
-                                >
-                                    github.com/WalaceRamosdev/anabottesi
-                                </a>
-                            </div>
+						<div class="grid md:grid-cols-2 gap-4">
+							<div
+								class="bg-slate-50 p-4 rounded-xl border border-slate-200"
+							>
+								<h4
+									class="font-bold text-brand-text text-sm uppercase tracking-wider mb-2"
+								>
+									Repositório de Código
+								</h4>
+								<p class="text-sm mb-3">
+									Onde "mora" o código-fonte do seu site.
+								</p>
+								<a
+									href="https://github.com/Nemiari/anabottesi"
+									target="_blank"
+									class="text-brand-primary font-bold hover:underline break-all text-sm"
+								>
+									github.com/Nemiari/anabottesi
+								</a>
+							</div>
 
-                            <div
-                                class="bg-slate-50 p-4 rounded-xl border border-slate-200"
-                            >
-                                <h4
-                                    class="font-bold text-brand-text text-sm uppercase tracking-wider mb-2"
-                                >
-                                    Tecnologias
-                                </h4>
-                                <ul class="text-sm space-y-1">
-                                    <li>
-                                        <strong>Framework:</strong> Astro (Alta performance)
-                                    </li>
-                                    <li>
-                                        <strong>Estilos:</strong> Tailwind CSS
-                                    </li>
-                                    <li><strong>Animações:</strong> GSAP</li>
-                                    <li><strong>Hospedagem:</strong> Vercel</li>
-                                </ul>
-                            </div>
-                        </div>
+							<div
+								class="bg-slate-50 p-4 rounded-xl border border-slate-200"
+							>
+								<h4
+									class="font-bold text-brand-text text-sm uppercase tracking-wider mb-2"
+								>
+									Tecnologias
+								</h4>
+								<ul class="text-sm space-y-1">
+									<li>
+										<strong>Framework:</strong> Astro (Alta performance)
+									</li>
+									<li>
+										<strong>Estilos:</strong> Tailwind CSS
+									</li>
+									<li><strong>Animações:</strong> GSAP</li>
+									<li><strong>Hospedagem:</strong> Vercel</li>
+								</ul>
+							</div>
+						</div>
 
-                        <div
-                            class="bg-amber-50 p-4 rounded-xl border border-amber-100 text-amber-900 text-sm"
-                        >
-                            <strong>Nota sobre o Blog:</strong> Atualmente, os artigos
-                            do blog são estáticos (arquivos no código). Para adicionar
-                            novos textos, é necessário solicitar ao desenvolvedor
-                            ou editar os arquivos na pasta <code
-                                >src/content/posts</code
-                            >.
-                        </div>
-                    </div>
-                </div>
+						<div
+							class="bg-amber-50 p-4 rounded-xl border border-amber-100 text-amber-900 text-sm"
+						>
+							<strong>Nota sobre o Blog:</strong> Atualmente, os artigos
+							do blog são estáticos (arquivos no código). Para adicionar
+							novos textos, é necessário solicitar ao desenvolvedor
+							ou editar os arquivos na pasta <code
+								>src/content/posts</code
+							>.
+						</div>
+					</div>
+				</div>
 
-                <!-- Parabéns pela Aquisição -->
-                <div
-                    class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl shadow-2xl p-6 md:p-12 mb-12 relative overflow-hidden border border-slate-700"
-                >
-                    <!-- Efeito de brilho -->
-                    <div
-                        class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-yellow-500/10 rounded-full blur-3xl"
-                    >
-                    </div>
-                    <div
-                        class="absolute bottom-0 left-0 -mb-10 -ml-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl"
-                    >
-                    </div>
+				<!-- Parabéns pela Aquisição -->
+				<div
+					class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl shadow-2xl p-6 md:p-12 mb-12 relative overflow-hidden border border-slate-700"
+				>
+					<!-- Efeito de brilho -->
+					<div
+						class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-yellow-500/10 rounded-full blur-3xl"
+					>
+					</div>
+					<div
+						class="absolute bottom-0 left-0 -mb-10 -ml-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl"
+					>
+					</div>
 
-                    <div class="relative z-10 text-center mb-10">
-                        <span
-                            class="inline-block bg-yellow-400/10 text-yellow-200 border border-yellow-400/20 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-4 shadow-sm"
-                            >Certificado de Qualidade SitesAlpha Code</span
-                        >
-                        <h2
-                            class="text-3xl md:text-4xl font-serif font-bold text-white mb-4"
-                        >
-                            Parabéns pela Excelente Escolha!
-                        </h2>
+					<div class="relative z-10 text-center mb-10">
+						<span
+							class="inline-block bg-yellow-400/10 text-yellow-200 border border-yellow-400/20 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-4 shadow-sm"
+							>Certificado de Qualidade SitesAlpha Code</span
+						>
+						<h2
+							class="text-3xl md:text-4xl font-serif font-bold text-white mb-4"
+						>
+							Parabéns pela Excelente Escolha!
+						</h2>
 
-                        <div class="mb-8 mt-4 inline-block relative group">
-                            <div
-                                class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"
-                            >
-                            </div>
-                            <div
-                                class="relative bg-slate-900 ring-1 ring-white/10 rounded-lg px-8 py-4"
-                            >
-                                <p
-                                    class="text-[10px] text-slate-400 uppercase tracking-[0.2em] mb-1"
-                                >
-                                    Seu site já está no ar
-                                </p>
-                                <a
-                                    href="https://www.anabottesi.com.br"
-                                    target="_blank"
-                                    class="text-lg md:text-xl font-mono text-blue-400 font-bold hover:text-blue-300 transition-colors flex items-center gap-2 justify-center"
-                                >
-                                    www.anabottesi.com.br <span class="text-lg"
-                                        >↗</span
-                                    >
-                                </a>
-                            </div>
-                        </div>
+						<div class="mb-8 mt-4 inline-block relative group">
+							<div
+								class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg blur opacity-25 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"
+							>
+							</div>
+							<div
+								class="relative bg-slate-900 ring-1 ring-white/10 rounded-lg px-8 py-4"
+							>
+								<p
+									class="text-[10px] text-slate-400 uppercase tracking-[0.2em] mb-1"
+								>
+									Seu site já está no ar
+								</p>
+								<a
+									href="https://www.anabottesi.com.br"
+									target="_blank"
+									class="text-lg md:text-xl font-mono text-blue-400 font-bold hover:text-blue-300 transition-colors flex items-center gap-2 justify-center"
+								>
+									www.anabottesi.com.br <span class="text-lg"
+										>↗</span
+									>
+								</a>
+							</div>
+						</div>
 
-                        <p
-                            class="text-slate-300 max-w-2xl mx-auto text-lg leading-relaxed"
-                        >
-                            Você acaba de investir no futuro da sua carreira com
-                            a tecnologia mais avançada do mercado. Seu novo site
-                            não é apenas bonito, é uma <strong
-                                class="text-white">máquina de conversão</strong
-                            >.
-                        </p>
-                    </div>
+						<p
+							class="text-slate-300 max-w-2xl mx-auto text-lg leading-relaxed"
+						>
+							Você acaba de investir no futuro da sua carreira com
+							a tecnologia mais avançada do mercado. Seu novo site
+							não é apenas bonito, é uma <strong
+								class="text-white">máquina de conversão</strong
+							>.
+						</p>
+					</div>
 
-                    <div class="grid md:grid-cols-2 gap-6 items-stretch">
-                        <!-- Plano Prata -->
-                        <div
-                            class="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col relative group hover:border-white/20 transition-all hover:bg-white/[0.07]"
-                        >
-                            <div class="absolute top-4 right-4">
-                                <span
-                                    class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded shadow-sm shadow-green-500/20"
-                                    >-25% OFF</span
-                                >
-                            </div>
-                            <div class="mb-4">
-                                <div
-                                    class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center text-xl mb-3"
-                                >
-                                    🥈
-                                </div>
-                                <h3 class="text-xl font-bold text-white mb-1">
-                                    Plano Prata
-                                </h3>
-                                <p class="text-sm text-slate-400">
-                                    Site Institucional Profissional
-                                </p>
-                            </div>
-                            <ul class="space-y-3 mb-8 flex-grow">
-                                <li
-                                    class="flex items-center gap-3 text-sm text-slate-300"
-                                >
-                                    <span
-                                        class="text-green-400 bg-green-400/10 rounded-full p-0.5"
-                                        >✓</span
-                                    > Design Premium Exclusivo
-                                </li>
-                                <li
-                                    class="flex items-center gap-3 text-sm text-slate-300"
-                                >
-                                    <span
-                                        class="text-green-400 bg-green-400/10 rounded-full p-0.5"
-                                        >✓</span
-                                    > Alta Performance (Astro)
-                                </li>
-                                <li
-                                    class="flex items-center gap-3 text-sm text-slate-300"
-                                >
-                                    <span
-                                        class="text-green-400 bg-green-400/10 rounded-full p-0.5"
-                                        >✓</span
-                                    > Blog Integrado
-                                </li>
-                                <li
-                                    class="flex items-center gap-3 text-sm text-slate-300"
-                                >
-                                    <span
-                                        class="text-green-400 bg-green-400/10 rounded-full p-0.5"
-                                        >✓</span
-                                    > Página de Links (Linktree)
-                                </li>
-                                <li
-                                    class="flex items-center gap-3 text-sm text-slate-300"
-                                >
-                                    <span
-                                        class="text-green-400 bg-green-400/10 rounded-full p-0.5"
-                                        >✓</span
-                                    > 1 Ano de Hospedagem Grátis
-                                    <span
-                                        class="text-[10px] text-slate-500 bg-slate-800 px-1.5 py-0.5 rounded ml-auto"
-                                        >Depois: R$ 70,00/ano</span
-                                    >
-                                </li>
-                            </ul>
-                            <div class="mt-auto border-t border-white/10 pt-4">
-                                <div class="flex justify-between items-end">
-                                    <div>
-                                        <p
-                                            class="text-xs text-slate-500 line-through mb-0.5"
-                                        >
-                                            Valor Original: R$ 599,00
-                                        </p>
-                                        <div
-                                            class="text-2xl font-bold text-white leading-none"
-                                        >
-                                            R$ 449,25
-                                        </div>
-                                    </div>
-                                    <span
-                                        class="text-xs font-medium text-slate-400 bg-slate-800 px-2 py-1 rounded"
-                                        >Pagamento Único</span
-                                    >
-                                </div>
-                            </div>
-                        </div>
+					<div class="grid md:grid-cols-2 gap-6 items-stretch">
+						<!-- Plano Prata -->
+						<div
+							class="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col relative group hover:border-white/20 transition-all hover:bg-white/[0.07]"
+						>
+							<div class="absolute top-4 right-4">
+								<span
+									class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded shadow-sm shadow-green-500/20"
+									>-25% OFF</span
+								>
+							</div>
+							<div class="mb-4">
+								<div
+									class="w-10 h-10 bg-slate-700 rounded-lg flex items-center justify-center text-xl mb-3"
+								>
+									🥈
+								</div>
+								<h3 class="text-xl font-bold text-white mb-1">
+									Plano Prata
+								</h3>
+								<p class="text-sm text-slate-400">
+									Site Institucional Profissional
+								</p>
+							</div>
+							<ul class="space-y-3 mb-8 flex-grow">
+								<li
+									class="flex items-center gap-3 text-sm text-slate-300"
+								>
+									<span
+										class="text-green-400 bg-green-400/10 rounded-full p-0.5"
+										>✓</span
+									> Design Premium Exclusivo
+								</li>
+								<li
+									class="flex items-center gap-3 text-sm text-slate-300"
+								>
+									<span
+										class="text-green-400 bg-green-400/10 rounded-full p-0.5"
+										>✓</span
+									> Alta Performance (Astro)
+								</li>
+								<li
+									class="flex items-center gap-3 text-sm text-slate-300"
+								>
+									<span
+										class="text-green-400 bg-green-400/10 rounded-full p-0.5"
+										>✓</span
+									> Blog Integrado
+								</li>
+								<li
+									class="flex items-center gap-3 text-sm text-slate-300"
+								>
+									<span
+										class="text-green-400 bg-green-400/10 rounded-full p-0.5"
+										>✓</span
+									> Página de Links (Linktree)
+								</li>
+								<li
+									class="flex items-center gap-3 text-sm text-slate-300"
+								>
+									<span
+										class="text-green-400 bg-green-400/10 rounded-full p-0.5"
+										>✓</span
+									> 1 Ano de Hospedagem Grátis
+									<span
+										class="text-[10px] text-slate-500 bg-slate-800 px-1.5 py-0.5 rounded ml-auto"
+										>Depois: R$ 70,00/ano</span
+									>
+								</li>
+							</ul>
+							<div class="mt-auto border-t border-white/10 pt-4">
+								<div class="flex justify-between items-end">
+									<div>
+										<p
+											class="text-xs text-slate-500 line-through mb-0.5"
+										>
+											Valor Original: R$ 599,00
+										</p>
+										<div
+											class="text-2xl font-bold text-white leading-none"
+										>
+											R$ 449,25
+										</div>
+									</div>
+									<span
+										class="text-xs font-medium text-slate-400 bg-slate-800 px-2 py-1 rounded"
+										>Pagamento Único</span
+									>
+								</div>
+							</div>
+						</div>
 
-                        <!-- SEO Turbo -->
-                        <div
-                            class="bg-gradient-to-br from-blue-600/10 to-purple-600/10 border border-blue-500/30 rounded-2xl p-6 flex flex-col relative overflow-hidden group hover:border-blue-500/50 transition-all"
-                        >
-                            <div
-                                class="absolute -right-6 -top-6 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all"
-                            >
-                            </div>
-                            <div class="mb-4 relative z-10">
-                                <div
-                                    class="w-10 h-10 bg-blue-900/50 rounded-lg flex items-center justify-center text-xl mb-3 border border-blue-500/30"
-                                >
-                                    🚀
-                                </div>
-                                <h3
-                                    class="text-xl font-bold text-white mb-1 flex items-center gap-2"
-                                >
-                                    SEO Turbinado
-                                </h3>
-                                <p class="text-sm text-blue-200/80">
-                                    Acelerador de Resultados
-                                </p>
-                            </div>
-                            <p
-                                class="text-sm text-slate-300 mb-8 flex-grow leading-relaxed"
-                            >
-                                Sua estrutura já nasce otimizada para o Google,
-                                com mapas de site avançados, metadados
-                                estratégicos e performance máxima para
-                                ranqueamento local em São Paulo.
-                            </p>
-                            <div
-                                class="mt-auto border-t border-blue-500/20 pt-4 relative z-10"
-                            >
-                                <div class="flex justify-between items-end">
-                                    <div>
-                                        <p
-                                            class="text-xs text-blue-300/60 mb-0.5"
-                                        >
-                                            Valor do Serviço
-                                        </p>
-                                        <div
-                                            class="text-2xl font-bold text-white leading-none"
-                                        >
-                                            R$ 150,00
-                                        </div>
-                                    </div>
-                                    <span
-                                        class="text-xs font-medium text-blue-200 bg-blue-900/50 border border-blue-500/30 px-2 py-1 rounded"
-                                        >Válido por 3 meses</span
-                                    >
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+						<!-- SEO Turbo -->
+						<div
+							class="bg-gradient-to-br from-blue-600/10 to-purple-600/10 border border-blue-500/30 rounded-2xl p-6 flex flex-col relative overflow-hidden group hover:border-blue-500/50 transition-all"
+						>
+							<div
+								class="absolute -right-6 -top-6 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl group-hover:bg-blue-500/20 transition-all"
+							>
+							</div>
+							<div class="mb-4 relative z-10">
+								<div
+									class="w-10 h-10 bg-blue-900/50 rounded-lg flex items-center justify-center text-xl mb-3 border border-blue-500/30"
+								>
+									🚀
+								</div>
+								<h3
+									class="text-xl font-bold text-white mb-1 flex items-center gap-2"
+								>
+									SEO Turbinado
+								</h3>
+								<p class="text-sm text-blue-200/80">
+									Acelerador de Resultados
+								</p>
+							</div>
+							<p
+								class="text-sm text-slate-300 mb-8 flex-grow leading-relaxed"
+							>
+								Sua estrutura já nasce otimizada para o Google,
+								com mapas de site avançados, metadados
+								estratégicos e performance máxima para
+								ranqueamento local em São Paulo.
+							</p>
+							<div
+								class="mt-auto border-t border-blue-500/20 pt-4 relative z-10"
+							>
+								<div class="flex justify-between items-end">
+									<div>
+										<p
+											class="text-xs text-blue-300/60 mb-0.5"
+										>
+											Valor do Serviço
+										</p>
+										<div
+											class="text-2xl font-bold text-white leading-none"
+										>
+											R$ 150,00
+										</div>
+									</div>
+									<span
+										class="text-xs font-medium text-blue-200 bg-blue-900/50 border border-blue-500/30 px-2 py-1 rounded"
+										>Válido por 3 meses</span
+									>
+								</div>
+							</div>
+						</div>
+					</div>
 
-                    <div class="mt-10 text-center border-t border-white/5 pt-8">
-                        <p
-                            class="text-sm text-slate-400 mb-4 uppercase tracking-widest text-[10px]"
-                        >
-                            Tecnologia Desenvolvida por
-                        </p>
-                        <a
-                            href="https://www.sitesalphacode.com.br/solucoes/psicologos"
-                            target="_blank"
-                            class="inline-flex items-center gap-3 text-white font-bold text-lg tracking-widest uppercase hover:text-blue-400 transition-colors group"
-                        >
-                            <span
-                                class="text-2xl group-hover:scale-110 transition-transform"
-                                >⚡</span
-                            > Sites Alpha Code
-                        </a>
-                    </div>
-                </div>
+					<div class="mt-10 text-center border-t border-white/5 pt-8">
+						<p
+							class="text-sm text-slate-400 mb-4 uppercase tracking-widest text-[10px]"
+						>
+							Tecnologia Desenvolvida por
+						</p>
+						<a
+							href="https://www.sitesalphacode.com.br/solucoes/psicologos"
+							target="_blank"
+							class="inline-flex items-center gap-3 text-white font-bold text-lg tracking-widest uppercase hover:text-blue-400 transition-colors group"
+						>
+							<span
+								class="text-2xl group-hover:scale-110 transition-transform"
+								>⚡</span
+							> Sites Alpha Code
+						</a>
+					</div>
+				</div>
 
-                <!-- SEO e Performance (SESSÃO ESPECIAL) -->
-                <div
-                    class="bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10 rounded-3xl shadow-sm p-8 md:p-12 mb-8 border border-brand-primary/20"
-                >
-                    <h2
-                        class="text-2xl font-bold text-brand-primary mb-6 flex items-center gap-3"
-                    >
-                        <span
-                            class="w-8 h-8 rounded-full bg-brand-primary text-white flex items-center justify-center text-sm"
-                            >8</span
-                        >
-                        Otimizações de SEO e Performance (Fev 2026)
-                    </h2>
-                    <div class="space-y-6 text-brand-text/80">
-                        <p>
-                            Realizamos uma atualização profunda no "motor" do
-                            seu site para garantir que ele não seja apenas um
-                            cartão de visitas, mas uma ferramenta ativa de busca
-                            em <strong>São Paulo</strong>.
-                        </p>
+				<!-- SEO e Performance (SESSÃO ESPECIAL) -->
+				<div
+					class="bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10 rounded-3xl shadow-sm p-8 md:p-12 mb-8 border border-brand-primary/20"
+				>
+					<h2
+						class="text-2xl font-bold text-brand-primary mb-6 flex items-center gap-3"
+					>
+						<span
+							class="w-8 h-8 rounded-full bg-brand-primary text-white flex items-center justify-center text-sm"
+							>8</span
+						>
+						Otimizações de SEO e Performance (Fev 2026)
+					</h2>
+					<div class="space-y-6 text-brand-text/80">
+						<p>
+							Realizamos uma atualização profunda no "motor" do
+							seu site para garantir que ele não seja apenas um
+							cartão de visitas, mas uma ferramenta ativa de busca
+							em <strong>São Paulo</strong>.
+						</p>
 
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div
-                                class="bg-white/50 p-6 rounded-2xl border border-brand-primary/10"
-                            >
-                                <h3 class="font-bold text-brand-primary mb-3">
-                                    🚀 SEO Local (SP)
-                                </h3>
-                                <ul class="text-sm space-y-2">
-                                    <li>
-                                        <strong>Novas Páginas:</strong> Criamos 4
-                                        páginas dedicadas (Terapia Online, Ansiedade,
-                                        Autoestima, Psicanálise para Mulheres) com
-                                        foco em SP.
-                                    </li>
-                                    <li>
-                                        <strong>Palavras-Chave:</strong> Títulos e
-                                        textos ajustados para atrair quem busca por
-                                        "Psicanalista em São Paulo".
-                                    </li>
-                                    <li>
-                                        <strong>Links Internos:</strong> Rodapé atualizado
-                                        para dar força às novas páginas.
-                                    </li>
-                                </ul>
-                            </div>
-                            <div
-                                class="bg-white/50 p-6 rounded-2xl border border-brand-primary/10"
-                            >
-                                <h3 class="font-bold text-brand-primary mb-3">
-                                    🛠️ Melhorias Técnicas
-                                </h3>
-                                <ul class="text-sm space-y-2">
-                                    <li>
-                                        <strong>Rich Snippets:</strong> Adicionamos
-                                        códigos (Schema) que mostram estrelas de avaliação
-                                        e FAQs direto no Google.
-                                    </li>
-                                    <li>
-                                        <strong>CTR (Cliques):</strong> Meta descrições
-                                        escritas para convencer o paciente a clicar
-                                        no seu site antes dos outros.
-                                    </li>
-                                    <li>
-                                        <strong>Performance:</strong> Carregamento
-                                        de fontes e imagens otimizado para nota máxima
-                                        no Google.
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
+						<div class="grid md:grid-cols-2 gap-6">
+							<div
+								class="bg-white/50 p-6 rounded-2xl border border-brand-primary/10"
+							>
+								<h3 class="font-bold text-brand-primary mb-3">
+									🚀 SEO Local (SP)
+								</h3>
+								<ul class="text-sm space-y-2">
+									<li>
+										<strong>Novas Páginas:</strong> Criamos 4
+										páginas dedicadas (Terapia Online, Ansiedade,
+										Autoestima, Psicanálise para Mulheres) com
+										foco em SP.
+									</li>
+									<li>
+										<strong>Palavras-Chave:</strong> Títulos e
+										textos ajustados para atrair quem busca por
+										"Psicanalista em São Paulo".
+									</li>
+									<li>
+										<strong>Links Internos:</strong> Rodapé atualizado
+										para dar força às novas páginas.
+									</li>
+								</ul>
+							</div>
+							<div
+								class="bg-white/50 p-6 rounded-2xl border border-brand-primary/10"
+							>
+								<h3 class="font-bold text-brand-primary mb-3">
+									🛠️ Melhorias Técnicas
+								</h3>
+								<ul class="text-sm space-y-2">
+									<li>
+										<strong>Rich Snippets:</strong> Adicionamos
+										códigos (Schema) que mostram estrelas de avaliação
+										e FAQs direto no Google.
+									</li>
+									<li>
+										<strong>CTR (Cliques):</strong> Meta descrições
+										escritas para convencer o paciente a clicar
+										no seu site antes dos outros.
+									</li>
+									<li>
+										<strong>Performance:</strong> Carregamento
+										de fontes e imagens otimizado para nota máxima
+										no Google.
+									</li>
+								</ul>
+							</div>
+						</div>
 
-                        <div
-                            class="bg-brand-secondary/10 p-6 rounded-2xl border border-brand-secondary/20"
-                        >
-                            <h3 class="font-bold text-brand-primary mb-2">
-                                📲 Experiência Mobile (Conversão)
-                            </h3>
-                            <p class="text-sm mb-0">
-                                Implementamos um <strong
-                                    >Botão de WhatsApp Fixo</strong
-                                > no celular. Ele aparece após alguns segundos de
-                                navegação, servindo como um "convite silencioso" para
-                                o agendamento, sem atrapalhar a leitura.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+						<div
+							class="bg-brand-secondary/10 p-6 rounded-2xl border border-brand-secondary/20"
+						>
+							<h3 class="font-bold text-brand-primary mb-2">
+								📲 Experiência Mobile (Conversão)
+							</h3>
+							<p class="text-sm mb-0">
+								Implementamos um <strong
+									>Botão de WhatsApp Fixo</strong
+								> no celular. Ele aparece após alguns segundos de
+								navegação, servindo como um "convite silencioso" para
+								o agendamento, sem atrapalhar a leitura.
+							</p>
+						</div>
+					</div>
+				</div>
 
-                <!-- Histórico de Melhorias e Manutenção -->
-                <div
-                    class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
-                >
-                    <h2
-                        class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
-                    >
-                        <span
-                            class="w-8 h-8 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-xs md:text-sm"
-                            >9</span
-                        >
-                        <span class="flex-1"
-                            >Pedidos de Manutenção e Melhorias</span
-                        >
-                    </h2>
-                    <div class="space-y-6">
-                        <p class="text-brand-text/70">
-                            Esta área serve como o diário de evolução do seu
-                            site. Cada vez que você solicitar uma melhoria ou
-                            manutenção, registraremos aqui para o seu controle
-                            histórico.
-                        </p>
+				<!-- Histórico de Melhorias e Manutenção -->
+				<div
+					class="bg-white rounded-3xl shadow-sm p-6 md:p-12 mb-8 border border-brand-primary/10"
+				>
+					<h2
+						class="text-xl md:text-2xl font-bold text-brand-primary mb-6 flex items-start md:items-center gap-3"
+					>
+						<span
+							class="w-8 h-8 shrink-0 rounded-full bg-slate-100 flex items-center justify-center text-xs md:text-sm"
+							>9</span
+						>
+						<span class="flex-1"
+							>Pedidos de Manutenção e Melhorias</span
+						>
+					</h2>
+					<div class="space-y-6">
+						<p class="text-brand-text/70">
+							Esta área serve como o diário de evolução do seu
+							site. Cada vez que você solicitar uma melhoria ou
+							manutenção, registraremos aqui para o seu controle
+							histórico.
+						</p>
 
-                        <div
-                            class="rounded-2xl border border-slate-100 overflow-hidden"
-                        >
-                            <!-- Tabela para Desktop -->
-                            <div class="hidden md:block">
-                                <table class="w-full text-left text-sm">
-                                    <thead
-                                        class="bg-slate-50 text-brand-text/60 uppercase tracking-wider text-[10px] font-bold"
-                                    >
-                                        <tr>
-                                            <th class="px-6 py-4">Data</th>
-                                            <th class="px-6 py-4"
-                                                >Serviço / Melhoria</th
-                                            >
-                                            <th class="px-6 py-4 text-right"
-                                                >Status</th
-                                            >
-                                        </tr>
-                                    </thead>
-                                    <tbody
-                                        class="divide-y divide-slate-100 italic"
-                                    >
-                                        <tr
-                                            class="bg-white hover:bg-slate-50 transition-colors"
-                                        >
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap text-brand-primary font-bold"
-                                                >23/02/2026</td
-                                            >
-                                            <td
-                                                class="px-6 py-4 text-brand-text/80"
-                                            >
-                                                <strong
-                                                    >Imagem de Visualização
-                                                    (Open Graph):</strong
-                                                > Configuração da imagem de prévia
-                                                para compartilhamento em redes sociais
-                                                e WhatsApp. Extração da foto profissional
-                                                e integração com as meta tags globais
-                                                de SEO.
-                                            </td>
-                                            <td class="px-6 py-4 text-right">
-                                                <span
-                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
-                                                    >Concluído</span
-                                                >
-                                            </td>
-                                        </tr>
-                                        <tr
-                                            class="bg-white hover:bg-slate-50 transition-colors"
-                                        >
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap text-brand-primary font-bold"
-                                                >23/02/2026</td
-                                            >
-                                            <td
-                                                class="px-6 py-4 text-brand-text/80"
-                                            >
-                                                <strong
-                                                    >Slider Dinâmico de
-                                                    Depoimentos:</strong
-                                                > Transformação da seção de depoimentos
-                                                em um slider interativo premium. Implementação
-                                                de animação de "explosão de borboletas"
-                                                sincronizada com a transição de slides.
-                                                Inclusão de novo depoimento (G.R.)
-                                                conforme protocolo ético de iniciais.
-                                            </td>
-                                            <td class="px-6 py-4 text-right">
-                                                <span
-                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
-                                                    >Concluído</span
-                                                >
-                                            </td>
-                                        </tr>
-                                        <tr
-                                            class="bg-white hover:bg-slate-50 transition-colors"
-                                        >
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap text-brand-text/40"
-                                                >20/02/2026</td
-                                            >
-                                            <td
-                                                class="px-6 py-4 text-brand-text/80"
-                                            >
-                                                <strong
-                                                    >Humanização e Narrativa:</strong
-                                                > Atualização profunda da copy para
-                                                maior acolhimento, implementação de
-                                                nova tipografia premium e inclusão
-                                                afirmativa. Reorganização técnica
-                                                do manual e suporte Sites Alpha Code.
-                                            </td>
-                                            <td class="px-6 py-4 text-right">
-                                                <span
-                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
-                                                    >Concluído</span
-                                                >
-                                            </td>
-                                        </tr>
-                                        <!-- ... (outras linhas omitidas para brevidade na substituição, mas serão mantidas no código final se eu usar um replace mais preciso) ... -->
-                                        <tr
-                                            class="bg-white hover:bg-slate-50 transition-colors"
-                                        >
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap text-brand-text/40"
-                                                >19/02/2026</td
-                                            >
-                                            <td
-                                                class="px-6 py-4 text-brand-text/80"
-                                            >
-                                                <strong>SEO Local Power:</strong
-                                                > Criação de páginas estruturais para
-                                                São Paulo, implementação de Schema
-                                                Markup e otimização de performance.
-                                            </td>
-                                            <td class="px-6 py-4 text-right">
-                                                <span
-                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
-                                                    >Concluído</span
-                                                >
-                                            </td>
-                                        </tr>
-                                        <tr
-                                            class="bg-white hover:bg-slate-50 transition-colors"
-                                        >
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap text-brand-text/40"
-                                                >19/02/2026</td
-                                            >
-                                            <td
-                                                class="px-6 py-4 text-brand-text/80"
-                                            >
-                                                <strong
-                                                    >Depoimentos e Conversão:</strong
-                                                > Implementação da nova seção de depoimentos
-                                                com animações, ajuste de links e adição
-                                                do botão de WhatsApp fixo no mobile.
-                                            </td>
-                                            <td class="px-6 py-4 text-right">
-                                                <span
-                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
-                                                    >Concluído</span
-                                                >
-                                            </td>
-                                        </tr>
-                                        <tr
-                                            class="bg-white hover:bg-slate-50 transition-colors"
-                                        >
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap text-brand-text/40"
-                                                >19/02/2026</td
-                                            >
-                                            <td
-                                                class="px-6 py-4 text-brand-text/80"
-                                            >
-                                                <strong
-                                                    >Segurança e Privacidade:</strong
-                                                > Ocultação das credenciais de acesso
-                                                no manual e atualização do protocolo
-                                                de segurança de dados.
-                                            </td>
-                                            <td class="px-6 py-4 text-right">
-                                                <span
-                                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
-                                                    >Concluído</span
-                                                >
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
+						<div
+							class="rounded-2xl border border-slate-100 overflow-hidden"
+						>
+							<!-- Tabela para Desktop -->
+							<div class="hidden md:block">
+								<table class="w-full text-left text-sm">
+									<thead
+										class="bg-slate-50 text-brand-text/60 uppercase tracking-wider text-[10px] font-bold"
+									>
+										<tr>
+											<th class="px-6 py-4">Data</th>
+											<th class="px-6 py-4"
+												>Serviço / Melhoria</th
+											>
+											<th class="px-6 py-4 text-right"
+												>Status</th
+											>
+										</tr>
+									</thead>
+									<tbody
+										class="divide-y divide-slate-100 italic"
+									>
+										<tr
+											class="bg-white hover:bg-slate-50 transition-colors"
+										>
+											<td
+												class="px-6 py-4 whitespace-nowrap text-brand-primary font-bold"
+												>23/02/2026</td
+											>
+											<td
+												class="px-6 py-4 text-brand-text/80"
+											>
+												<strong
+													>Imagem de Visualização
+													(Open Graph):</strong
+												> Configuração da imagem de prévia
+												para compartilhamento em redes sociais
+												e WhatsApp. Extração da foto profissional
+												e integração com as meta tags globais
+												de SEO.
+											</td>
+											<td class="px-6 py-4 text-right">
+												<span
+													class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
+													>Concluído</span
+												>
+											</td>
+										</tr>
+										<tr
+											class="bg-white hover:bg-slate-50 transition-colors"
+										>
+											<td
+												class="px-6 py-4 whitespace-nowrap text-brand-primary font-bold"
+												>23/02/2026</td
+											>
+											<td
+												class="px-6 py-4 text-brand-text/80"
+											>
+												<strong
+													>Slider Dinâmico de
+													Depoimentos:</strong
+												> Transformação da seção de depoimentos
+												em um slider interativo premium. Implementação
+												de animação de "explosão de borboletas"
+												sincronizada com a transição de slides.
+												Inclusão de novo depoimento (G.R.)
+												conforme protocolo ético de iniciais.
+											</td>
+											<td class="px-6 py-4 text-right">
+												<span
+													class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
+													>Concluído</span
+												>
+											</td>
+										</tr>
+										<tr
+											class="bg-white hover:bg-slate-50 transition-colors"
+										>
+											<td
+												class="px-6 py-4 whitespace-nowrap text-brand-text/40"
+												>20/02/2026</td
+											>
+											<td
+												class="px-6 py-4 text-brand-text/80"
+											>
+												<strong
+													>Humanização e Narrativa:</strong
+												> Atualização profunda da copy para
+												maior acolhimento, implementação de
+												nova tipografia premium e inclusão
+												afirmativa. Reorganização técnica
+												do manual e suporte Sites Alpha Code.
+											</td>
+											<td class="px-6 py-4 text-right">
+												<span
+													class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
+													>Concluído</span
+												>
+											</td>
+										</tr>
+										<!-- ... (outras linhas omitidas para brevidade na substituição, mas serão mantidas no código final se eu usar um replace mais preciso) ... -->
+										<tr
+											class="bg-white hover:bg-slate-50 transition-colors"
+										>
+											<td
+												class="px-6 py-4 whitespace-nowrap text-brand-text/40"
+												>19/02/2026</td
+											>
+											<td
+												class="px-6 py-4 text-brand-text/80"
+											>
+												<strong>SEO Local Power:</strong
+												> Criação de páginas estruturais para
+												São Paulo, implementação de Schema
+												Markup e otimização de performance.
+											</td>
+											<td class="px-6 py-4 text-right">
+												<span
+													class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
+													>Concluído</span
+												>
+											</td>
+										</tr>
+										<tr
+											class="bg-white hover:bg-slate-50 transition-colors"
+										>
+											<td
+												class="px-6 py-4 whitespace-nowrap text-brand-text/40"
+												>19/02/2026</td
+											>
+											<td
+												class="px-6 py-4 text-brand-text/80"
+											>
+												<strong
+													>Depoimentos e Conversão:</strong
+												> Implementação da nova seção de depoimentos
+												com animações, ajuste de links e adição
+												do botão de WhatsApp fixo no mobile.
+											</td>
+											<td class="px-6 py-4 text-right">
+												<span
+													class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
+													>Concluído</span
+												>
+											</td>
+										</tr>
+										<tr
+											class="bg-white hover:bg-slate-50 transition-colors"
+										>
+											<td
+												class="px-6 py-4 whitespace-nowrap text-brand-text/40"
+												>19/02/2026</td
+											>
+											<td
+												class="px-6 py-4 text-brand-text/80"
+											>
+												<strong
+													>Segurança e Privacidade:</strong
+												> Ocultação das credenciais de acesso
+												no manual e atualização do protocolo
+												de segurança de dados.
+											</td>
+											<td class="px-6 py-4 text-right">
+												<span
+													class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800"
+													>Concluído</span
+												>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
 
-                            <!-- Listagem para Mobile -->
-                            <div
-                                class="md:hidden divide-y divide-slate-100 italic"
-                            >
-                                <div class="p-5 bg-white space-y-3">
-                                    <div
-                                        class="flex justify-between items-center"
-                                    >
-                                        <span
-                                            class="text-xs font-bold text-brand-primary"
-                                            >23/02/2026</span
-                                        >
-                                        <span
-                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
-                                            >Concluído</span
-                                        >
-                                    </div>
-                                    <p
-                                        class="text-sm text-brand-text/80 leading-relaxed"
-                                    >
-                                        <strong class="block mb-1"
-                                            >Imagem de Visualização (Open Graph)</strong
-                                        >
-                                        Configuração da imagem de prévia para compartilhamento
-                                        em redes sociais e WhatsApp. Extração da foto
-                                        profissional e integração com as meta tags
-                                        globais de SEO.
-                                    </p>
-                                </div>
-                                <div class="p-5 bg-white space-y-3">
-                                    <div
-                                        class="flex justify-between items-center"
-                                    >
-                                        <span
-                                            class="text-xs font-bold text-brand-primary"
-                                            >23/02/2026</span
-                                        >
-                                        <span
-                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
-                                            >Concluído</span
-                                        >
-                                    </div>
-                                    <p
-                                        class="text-sm text-brand-text/80 leading-relaxed"
-                                    >
-                                        <strong class="block mb-1"
-                                            >Slider Dinâmico de Depoimentos</strong
-                                        >
-                                        Transformação da seção de depoimentos em um
-                                        slider interativo premium. Implementação de
-                                        animação de "explosão de borboletas" sincronizada
-                                        com a transição de slides. Inclusão de novo
-                                        depoimento (G.R.) conforme protocolo ético
-                                        de iniciais.
-                                    </p>
-                                </div>
-                                <div class="p-5 bg-white space-y-3">
-                                    <div
-                                        class="flex justify-between items-center"
-                                    >
-                                        <span
-                                            class="text-xs font-bold text-brand-text/40"
-                                            >20/02/2026</span
-                                        >
-                                        <span
-                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
-                                            >Concluído</span
-                                        >
-                                    </div>
-                                    <p
-                                        class="text-sm text-brand-text/80 leading-relaxed"
-                                    >
-                                        <strong class="block mb-1"
-                                            >Humanização e Narrativa</strong
-                                        >
-                                        Atualização profunda da copy para maior acolhimento,
-                                        implementação de nova tipografia premium e
-                                        inclusão afirmativa. Reorganização técnica
-                                        do manual e suporte Sites Alpha Code.
-                                    </p>
-                                </div>
-                                <div class="p-5 bg-white space-y-3">
-                                    <div
-                                        class="flex justify-between items-center"
-                                    >
-                                        <span
-                                            class="text-xs font-bold text-brand-text/40"
-                                            >19/02/2026</span
-                                        >
-                                        <span
-                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
-                                            >Concluído</span
-                                        >
-                                    </div>
-                                    <p
-                                        class="text-sm text-brand-text/80 leading-relaxed"
-                                    >
-                                        <strong class="block mb-1"
-                                            >SEO Local Power</strong
-                                        >
-                                        Criação de páginas estruturais para São Paulo,
-                                        implementação de Schema Markup e otimização
-                                        de performance.
-                                    </p>
-                                </div>
-                                <div class="p-5 bg-white space-y-3">
-                                    <div
-                                        class="flex justify-between items-center"
-                                    >
-                                        <span
-                                            class="text-xs font-bold text-brand-text/40"
-                                            >19/02/2026</span
-                                        >
-                                        <span
-                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
-                                            >Concluído</span
-                                        >
-                                    </div>
-                                    <p
-                                        class="text-sm text-brand-text/80 leading-relaxed"
-                                    >
-                                        <strong class="block mb-1"
-                                            >Depoimentos e Conversão</strong
-                                        >
-                                        Implementação da nova seção de depoimentos
-                                        com animações, ajuste de links e adição do
-                                        botão de WhatsApp fixo no mobile.
-                                    </p>
-                                </div>
-                                <div class="p-5 bg-white space-y-3">
-                                    <div
-                                        class="flex justify-between items-center"
-                                    >
-                                        <span
-                                            class="text-xs font-bold text-brand-text/40"
-                                            >19/02/2026</span
-                                        >
-                                        <span
-                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
-                                            >Concluído</span
-                                        >
-                                    </div>
-                                    <p
-                                        class="text-sm text-brand-text/80 leading-relaxed"
-                                    >
-                                        <strong class="block mb-1"
-                                            >Segurança e Privacidade</strong
-                                        >
-                                        Ocultação das credenciais de acesso no manual
-                                        e atualização do protocolo de segurança de
-                                        dados.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+							<!-- Listagem para Mobile -->
+							<div
+								class="md:hidden divide-y divide-slate-100 italic"
+							>
+								<div class="p-5 bg-white space-y-3">
+									<div
+										class="flex justify-between items-center"
+									>
+										<span
+											class="text-xs font-bold text-brand-primary"
+											>23/02/2026</span
+										>
+										<span
+											class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
+											>Concluído</span
+										>
+									</div>
+									<p
+										class="text-sm text-brand-text/80 leading-relaxed"
+									>
+										<strong class="block mb-1"
+											>Imagem de Visualização (Open Graph)</strong
+										>
+										Configuração da imagem de prévia para compartilhamento
+										em redes sociais e WhatsApp. Extração da foto
+										profissional e integração com as meta tags
+										globais de SEO.
+									</p>
+								</div>
+								<div class="p-5 bg-white space-y-3">
+									<div
+										class="flex justify-between items-center"
+									>
+										<span
+											class="text-xs font-bold text-brand-primary"
+											>23/02/2026</span
+										>
+										<span
+											class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
+											>Concluído</span
+										>
+									</div>
+									<p
+										class="text-sm text-brand-text/80 leading-relaxed"
+									>
+										<strong class="block mb-1"
+											>Slider Dinâmico de Depoimentos</strong
+										>
+										Transformação da seção de depoimentos em um
+										slider interativo premium. Implementação de
+										animação de "explosão de borboletas" sincronizada
+										com a transição de slides. Inclusão de novo
+										depoimento (G.R.) conforme protocolo ético
+										de iniciais.
+									</p>
+								</div>
+								<div class="p-5 bg-white space-y-3">
+									<div
+										class="flex justify-between items-center"
+									>
+										<span
+											class="text-xs font-bold text-brand-text/40"
+											>20/02/2026</span
+										>
+										<span
+											class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
+											>Concluído</span
+										>
+									</div>
+									<p
+										class="text-sm text-brand-text/80 leading-relaxed"
+									>
+										<strong class="block mb-1"
+											>Humanização e Narrativa</strong
+										>
+										Atualização profunda da copy para maior acolhimento,
+										implementação de nova tipografia premium e
+										inclusão afirmativa. Reorganização técnica
+										do manual e suporte Sites Alpha Code.
+									</p>
+								</div>
+								<div class="p-5 bg-white space-y-3">
+									<div
+										class="flex justify-between items-center"
+									>
+										<span
+											class="text-xs font-bold text-brand-text/40"
+											>19/02/2026</span
+										>
+										<span
+											class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
+											>Concluído</span
+										>
+									</div>
+									<p
+										class="text-sm text-brand-text/80 leading-relaxed"
+									>
+										<strong class="block mb-1"
+											>SEO Local Power</strong
+										>
+										Criação de páginas estruturais para São Paulo,
+										implementação de Schema Markup e otimização
+										de performance.
+									</p>
+								</div>
+								<div class="p-5 bg-white space-y-3">
+									<div
+										class="flex justify-between items-center"
+									>
+										<span
+											class="text-xs font-bold text-brand-text/40"
+											>19/02/2026</span
+										>
+										<span
+											class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
+											>Concluído</span
+										>
+									</div>
+									<p
+										class="text-sm text-brand-text/80 leading-relaxed"
+									>
+										<strong class="block mb-1"
+											>Depoimentos e Conversão</strong
+										>
+										Implementação da nova seção de depoimentos
+										com animações, ajuste de links e adição do
+										botão de WhatsApp fixo no mobile.
+									</p>
+								</div>
+								<div class="p-5 bg-white space-y-3">
+									<div
+										class="flex justify-between items-center"
+									>
+										<span
+											class="text-xs font-bold text-brand-text/40"
+											>19/02/2026</span
+										>
+										<span
+											class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-green-800"
+											>Concluído</span
+										>
+									</div>
+									<p
+										class="text-sm text-brand-text/80 leading-relaxed"
+									>
+										<strong class="block mb-1"
+											>Segurança e Privacidade</strong
+										>
+										Ocultação das credenciais de acesso no manual
+										e atualização do protocolo de segurança de
+										dados.
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 
-                <!-- Seção para IA (Pesquisa) -->
-                <div
-                    class="bg-gradient-to-br from-brand-primary via-brand-primary/90 to-brand-secondary rounded-3xl shadow-2xl p-8 md:p-12 mb-8 relative overflow-hidden group border border-white/10"
-                >
-                    <!-- Container exclusivo para borboletas nesta seção -->
-                    <div
-                        id="ai-section-butterflies"
-                        class="absolute inset-0 pointer-events-none opacity-40"
-                    >
-                    </div>
+				<!-- Seção para IA (Pesquisa) -->
+				<div
+					class="bg-gradient-to-br from-brand-primary via-brand-primary/90 to-brand-secondary rounded-3xl shadow-2xl p-8 md:p-12 mb-8 relative overflow-hidden group border border-white/10"
+				>
+					<!-- Container exclusivo para borboletas nesta seção -->
+					<div
+						id="ai-section-butterflies"
+						class="absolute inset-0 pointer-events-none opacity-40"
+					>
+					</div>
 
-                    <div class="relative z-10">
-                        <div class="flex items-center gap-4 mb-6">
-                            <div
-                                class="w-12 h-12 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-2xl border border-white/20 shadow-inner"
-                            >
-                                🤖
-                            </div>
-                            <div>
-                                <h2
-                                    class="text-2xl font-bold text-white leading-none mb-1"
-                                >
-                                    Resumo para IA
-                                </h2>
-                                <p
-                                    class="text-white/60 text-xs uppercase tracking-[0.2em]"
-                                >
-                                    Copiar e Pesquisar
-                                </p>
-                            </div>
-                        </div>
+					<div class="relative z-10">
+						<div class="flex items-center gap-4 mb-6">
+							<div
+								class="w-12 h-12 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-2xl border border-white/20 shadow-inner"
+							>
+								🤖
+							</div>
+							<div>
+								<h2
+									class="text-2xl font-bold text-white leading-none mb-1"
+								>
+									Resumo para IA
+								</h2>
+								<p
+									class="text-white/60 text-xs uppercase tracking-[0.2em]"
+								>
+									Copiar e Pesquisar
+								</p>
+							</div>
+						</div>
 
-                        <p
-                            class="text-white/80 mb-8 text-sm leading-relaxed max-w-xl"
-                        >
-                            Ana, use este resumo técnico para conversar com
-                            ferramentas como <strong class="text-white"
-                                >ChatGPT ou Gemini</strong
-                            >. Isso ajudará você a entender a fundo os
-                            benefícios das melhorias realizadas e planejar os
-                            próximos passos.
-                        </p>
+						<p
+							class="text-white/80 mb-8 text-sm leading-relaxed max-w-xl"
+						>
+							Ana, use este resumo técnico para conversar com
+							ferramentas como <strong class="text-white"
+								>ChatGPT ou Gemini</strong
+							>. Isso ajudará você a entender a fundo os
+							benefícios das melhorias realizadas e planejar os
+							próximos passos.
+						</p>
 
-                        <div
-                            class="bg-black/20 backdrop-blur-xl p-6 md:p-8 rounded-2xl border border-white/10 relative overflow-hidden"
-                        >
-                            <!-- Efeito de brilho no fundo -->
-                            <div
-                                class="absolute -top-24 -right-24 w-48 h-48 bg-brand-secondary/20 rounded-full blur-[80px]"
-                            >
-                            </div>
+						<div
+							class="bg-black/20 backdrop-blur-xl p-6 md:p-8 rounded-2xl border border-white/10 relative overflow-hidden"
+						>
+							<!-- Efeito de brilho no fundo -->
+							<div
+								class="absolute -top-24 -right-24 w-48 h-48 bg-brand-secondary/20 rounded-full blur-[80px]"
+							>
+							</div>
 
-                            <pre
-                                id="ai-copy-text"
-                                class="text-xs md:text-sm text-blue-100/90 whitespace-pre-wrap font-sans leading-relaxed italic mb-6 relative z-10">"Eu sou Ana Bottesi, psicanalista. Recentemente, meu site passou por uma otimização profunda de SEO e performance focada no mercado de São Paulo. Aqui estão os detalhes técnicos do que foi feito para análise:
+							<pre
+								id="ai-copy-text"
+								class="text-xs md:text-sm text-blue-100/90 whitespace-pre-wrap font-sans leading-relaxed italic mb-6 relative z-10">"Eu sou Ana Bottesi, psicanalista. Recentemente, meu site passou por uma otimização profunda de SEO e performance focada no mercado de São Paulo. Aqui estão os detalhes técnicos do que foi feito para análise:
 - SEO Local: Criadas 4 páginas geolocalizadas (Terapia Online, Psicanálise para Mulheres, Ansiedade e Autoestima) para São Paulo.
 - SEO On-Page: Título principal (H1) otimizado para 'Psicanalista Online em São Paulo para Mulheres'.
 - SEO Técnico: Implementação de Schemas JSON-LD (Person, LocalBusiness, FAQPage, Review), sitemaps dinâmicos e robots.txt.
@@ -1750,327 +1751,327 @@ import abstractBg from "../assets/profissional/banner02.webp";
 - Performance: Otimização de Web Vitals, carregamento assíncrono de fontes e imagens.
 Com base nisso, analise os impactos no meu ranqueamento orgânico e sugira estratégias de conteúdo."</pre>
 
-                            <button
-                                onclick="copyAndNotify()"
-                                class="w-full py-4 bg-white text-brand-primary font-bold rounded-xl hover:bg-brand-secondary hover:text-white transition-all shadow-lg flex items-center justify-center gap-3 group/btn relative z-10"
-                            >
-                                <span
-                                    class="text-xl group-hover/btn:scale-125 transition-transform"
-                                    >📋</span
-                                >
-                                Copiar Texto para IA
-                            </button>
-                        </div>
-                    </div>
-                </div>
+							<button
+								onclick="copyAndNotify()"
+								class="w-full py-4 bg-white text-brand-primary font-bold rounded-xl hover:bg-brand-secondary hover:text-white transition-all shadow-lg flex items-center justify-center gap-3 group/btn relative z-10"
+							>
+								<span
+									class="text-xl group-hover/btn:scale-125 transition-transform"
+									>📋</span
+								>
+								Copiar Texto para IA
+							</button>
+						</div>
+					</div>
+				</div>
 
-                <!-- Toast de Notificação Customizado -->
-                <div
-                    id="copy-toast"
-                    class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 scale-95 transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
-                >
-                    <div class="relative group">
-                        <!-- Brilho externo pulsante -->
-                        <div
-                            class="absolute -inset-1 bg-gradient-to-r from-brand-primary to-brand-secondary rounded-2xl blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"
-                        >
-                        </div>
+				<!-- Toast de Notificação Customizado -->
+				<div
+					id="copy-toast"
+					class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 scale-95 transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
+				>
+					<div class="relative group">
+						<!-- Brilho externo pulsante -->
+						<div
+							class="absolute -inset-1 bg-gradient-to-r from-brand-primary to-brand-secondary rounded-2xl blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"
+						>
+						</div>
 
-                        <div
-                            class="relative bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-5 rounded-2xl shadow-2xl flex items-center gap-5 backdrop-blur-2xl border border-white/30 overflow-hidden"
-                        >
-                            <!-- Efeito de luz varrendo -->
-                            <div
-                                class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"
-                            >
-                            </div>
+						<div
+							class="relative bg-gradient-to-r from-brand-primary to-brand-secondary text-white px-8 py-5 rounded-2xl shadow-2xl flex items-center gap-5 backdrop-blur-2xl border border-white/30 overflow-hidden"
+						>
+							<!-- Efeito de luz varrendo -->
+							<div
+								class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full animate-[shimmer_2s_infinite]"
+							>
+							</div>
 
-                            <div
-                                class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl relative shadow-inner border border-white/20"
-                            >
-                                🦋
-                            </div>
-                            <div class="text-left">
-                                    <p
-                                        id="toast-title"
-                                        class="font-bold text-base leading-tight text-white m-0"
-                                    >
-                                        Resumo Copiado!
-                                    </p>
-                                    <p
-                                        id="toast-subtitle"
-                                        class="text-[10px] text-white/80 uppercase tracking-[0.2em] mt-1 font-medium m-0"
-                                    >
-                                        Pronto para a Transformação
-                                    </p>
-                            </div>
-                            <div
-                                class="ml-4 w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs text-white border border-white/20"
-                            >
-                                ✨
-                            </div>
-                        </div>
-                    </div>
-                </div>
+							<div
+								class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl relative shadow-inner border border-white/20"
+							>
+								🦋
+							</div>
+							<div class="text-left">
+									<p
+										id="toast-title"
+										class="font-bold text-base leading-tight text-white m-0"
+									>
+										Resumo Copiado!
+									</p>
+									<p
+										id="toast-subtitle"
+										class="text-[10px] text-white/80 uppercase tracking-[0.2em] mt-1 font-medium m-0"
+									>
+										Pronto para a Transformação
+									</p>
+							</div>
+							<div
+								class="ml-4 w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-xs text-white border border-white/20"
+							>
+								✨
+							</div>
+						</div>
+					</div>
+				</div>
 
-                <style>
-                    @keyframes shimmer {
-                        100% {
-                            transform: translateX(100%);
-                        }
-                    }
-                </style>
+				<style>
+					@keyframes shimmer {
+						100% {
+							transform: translateX(100%);
+						}
+					}
+				</style>
 
-                <!-- Suporte -->
-                <div
-                    class="bg-brand-primary text-white rounded-3xl shadow-2xl p-6 md:p-16 text-center relative overflow-hidden group border border-white/20"
-                >
-                    <!-- Elementos Decorativos -->
-                    <div
-                        class="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-700"
-                    >
-                    </div>
-                    <div
-                        class="absolute -bottom-24 -left-24 w-64 h-64 bg-brand-secondary/20 rounded-full blur-3xl group-hover:bg-brand-secondary/30 transition-all duration-700"
-                    >
-                    </div>
+				<!-- Suporte -->
+				<div
+					class="bg-brand-primary text-white rounded-3xl shadow-2xl p-6 md:p-16 text-center relative overflow-hidden group border border-white/20"
+				>
+					<!-- Elementos Decorativos -->
+					<div
+						class="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:bg-white/20 transition-all duration-700"
+					>
+					</div>
+					<div
+						class="absolute -bottom-24 -left-24 w-64 h-64 bg-brand-secondary/20 rounded-full blur-3xl group-hover:bg-brand-secondary/30 transition-all duration-700"
+					>
+					</div>
 
-                    <div class="relative z-10">
-                        <div
-                            class="w-20 h-20 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-4xl mb-6 mx-auto border border-white/20 shadow-inner"
-                        >
-                            🎧
-                        </div>
-                        <h2
-                            class="text-3xl md:text-4xl font-bold mb-4 font-serif text-white"
-                        >
-                            Suporte Exclusivo Sites Alpha Code
-                        </h2>
-                        <p class="text-white/80 mb-10 max-w-xl mx-auto text-lg">
-                            Ana, nossa parceria não termina na entrega. Se tiver
-                            dúvidas ou quiser planejar novos saltos para o seu
-                            site, estamos a um clique de distância.
-                        </p>
-                        <div
-                            class="flex flex-col sm:flex-row gap-4 justify-center items-center"
-                        >
-                            <a
-                                href="https://wa.me/5521999064502"
-                                target="_blank"
-                                class="w-full sm:w-auto px-10 py-4 bg-white text-brand-primary font-bold rounded-xl hover:bg-brand-secondary hover:text-white transition-all shadow-[0_10px_20px_rgba(0,0,0,0.1)] flex items-center justify-center gap-2 hover:scale-105"
-                            >
-                                WhatsApp Direto <span>↗</span>
-                            </a>
-                            <a
-                                href="/"
-                                class="w-full sm:w-auto px-10 py-4 bg-transparent border-2 border-white/30 text-white font-bold rounded-xl hover:bg-white/10 transition-all hover:border-white/50"
-                            >
-                                Voltar para o Site
-                            </a>
-                        </div>
-                    </div>
-                </div>
+					<div class="relative z-10">
+						<div
+							class="w-20 h-20 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-4xl mb-6 mx-auto border border-white/20 shadow-inner"
+						>
+							🎧
+						</div>
+						<h2
+							class="text-3xl md:text-4xl font-bold mb-4 font-serif text-white"
+						>
+							Suporte Exclusivo Sites Alpha Code
+						</h2>
+						<p class="text-white/80 mb-10 max-w-xl mx-auto text-lg">
+							Ana, nossa parceria não termina na entrega. Se tiver
+							dúvidas ou quiser planejar novos saltos para o seu
+							site, estamos a um clique de distância.
+						</p>
+						<div
+							class="flex flex-col sm:flex-row gap-4 justify-center items-center"
+						>
+							<a
+								href="https://wa.me/5521999064502"
+								target="_blank"
+								class="w-full sm:w-auto px-10 py-4 bg-white text-brand-primary font-bold rounded-xl hover:bg-brand-secondary hover:text-white transition-all shadow-[0_10px_20px_rgba(0,0,0,0.1)] flex items-center justify-center gap-2 hover:scale-105"
+							>
+								WhatsApp Direto <span>↗</span>
+							</a>
+							<a
+								href={withBase("/")}
+								class="w-full sm:w-auto px-10 py-4 bg-transparent border-2 border-white/30 text-white font-bold rounded-xl hover:bg-white/10 transition-all hover:border-white/50"
+							>
+								Voltar para o Site
+							</a>
+						</div>
+					</div>
+				</div>
 
-                <footer class="mt-12 text-center text-brand-text/40 text-sm">
-                    <p>
-                        &copy; {new Date().getFullYear()} Documentação Interna - Ana
-                        Bottesi.
-                    </p>
-                    <p>Desenvolvido com excelência por <a href="https://www.sitesalphacode.com.br/solucoes/psicologos" target="_blank" rel="noopener" title="Criação de Sites para Psicólogos" class="hover:text-brand-primary transition-colors font-medium">Sites Alpha Code</a></p>
-                </footer>
-            </div>
-        </div>
-    </main>
+				<footer class="mt-12 text-center text-brand-text/40 text-sm">
+					<p>
+						&copy; {new Date().getFullYear()} Documentação Interna - Ana
+						Bottesi.
+					</p>
+					<p>Desenvolvido com excelência por <a href="https://www.sitesalphacode.com.br/solucoes/psicologos" target="_blank" rel="noopener" title="Criação de Sites para Psicólogos" class="hover:text-brand-primary transition-colors font-medium">Sites Alpha Code</a></p>
+				</footer>
+			</div>
+		</div>
+	</main>
 
-    <style>
-        /* Estilos reutilizados para as borboletas */
-        :global(.manual-butterfly) {
-            position: absolute;
-            width: 25px;
-            height: 25px;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.15;
-        }
+	<style>
+		/* Estilos reutilizados para as borboletas */
+		:global(.manual-butterfly) {
+			position: absolute;
+			width: 25px;
+			height: 25px;
+			pointer-events: none;
+			z-index: 0;
+			opacity: 0.15;
+		}
 
-        :global(.butterfly-wing) {
-            position: absolute;
-            width: 50%;
-            height: 80%;
-            background-color: var(--color-brand-primary);
-            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-        }
+		:global(.butterfly-wing) {
+			position: absolute;
+			width: 50%;
+			height: 80%;
+			background-color: var(--color-brand-primary);
+			border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+		}
 
-        :global(.butterfly-wing.left) {
-            left: 0;
-            transform-origin: right center;
-            animation: flap-left 0.4s ease-in-out infinite alternate;
-        }
+		:global(.butterfly-wing.left) {
+			left: 0;
+			transform-origin: right center;
+			animation: flap-left 0.4s ease-in-out infinite alternate;
+		}
 
-        :global(.butterfly-wing.right) {
-            right: 0;
-            transform-origin: left center;
-            animation: flap-right 0.4s ease-in-out infinite alternate;
-        }
+		:global(.butterfly-wing.right) {
+			right: 0;
+			transform-origin: left center;
+			animation: flap-right 0.4s ease-in-out infinite alternate;
+		}
 
-        /* Estilo específico para borboletas da seção IA - mais destacadas */
-        :global(.ai-butterfly) {
-            position: absolute;
-            width: 30px;
-            height: 30px;
-            pointer-events: none;
-            z-index: 1;
-        }
+		/* Estilo específico para borboletas da seção IA - mais destacadas */
+		:global(.ai-butterfly) {
+			position: absolute;
+			width: 30px;
+			height: 30px;
+			pointer-events: none;
+			z-index: 1;
+		}
 
-        :global(.ai-butterfly .butterfly-wing) {
-            background-color: rgba(255, 255, 255, 0.8) !important;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-        }
+		:global(.ai-butterfly .butterfly-wing) {
+			background-color: rgba(255, 255, 255, 0.8) !important;
+			box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+		}
 
-        @keyframes flap-left {
-            from {
-                transform: rotateY(0deg);
-            }
-            to {
-                transform: rotateY(70deg);
-            }
-        }
+		@keyframes flap-left {
+			from {
+				transform: rotateY(0deg);
+			}
+			to {
+				transform: rotateY(70deg);
+			}
+		}
 
-        @keyframes flap-right {
-            from {
-                transform: rotateY(0deg);
-            }
-            to {
-                transform: rotateY(-70deg);
-            }
-        }
-    </style>
+		@keyframes flap-right {
+			from {
+				transform: rotateY(0deg);
+			}
+			to {
+				transform: rotateY(-70deg);
+			}
+		}
+	</style>
 
-    <script>
-        import { gsap } from "gsap";
+	<script>
+		import { gsap } from "gsap";
 
-        // Função para criar borboletas
-        const createButterflies = (
-            containerId: string,
-            count: number,
-            className = "manual-butterfly",
-            opacity = 0.15,
-        ) => {
-            const container = document.getElementById(containerId);
-            if (!container) return;
+		// Função para criar borboletas
+		const createButterflies = (
+			containerId: string,
+			count: number,
+			className = "manual-butterfly",
+			opacity = 0.15,
+		) => {
+			const container = document.getElementById(containerId);
+			if (!container) return;
 
-            // Se já tiver filhas, não recria
-            if (container.children.length > 0) return;
+			// Se já tiver filhas, não recria
+			if (container.children.length > 0) return;
 
-            for (let i = 0; i < count; i++) {
-                const butterfly = document.createElement("div");
-                butterfly.className = className;
-                butterfly.innerHTML = `
-                <div class="butterfly-wing left"></div>
-                <div class="butterfly-wing right"></div>
-            `;
+			for (let i = 0; i < count; i++) {
+				const butterfly = document.createElement("div");
+				butterfly.className = className;
+				butterfly.innerHTML = `
+				<div class="butterfly-wing left"></div>
+				<div class="butterfly-wing right"></div>
+			`;
 
-                const rect = container.getBoundingClientRect();
-                const startX = Math.random() * rect.width;
-                const startY = Math.random() * rect.height;
+				const rect = container.getBoundingClientRect();
+				const startX = Math.random() * rect.width;
+				const startY = Math.random() * rect.height;
 
-                gsap.set(butterfly, {
-                    x: startX,
-                    y: startY,
-                    scale: 0.4 + Math.random() * 0.6,
-                    rotation: Math.random() * 360,
-                    opacity: opacity,
-                });
+				gsap.set(butterfly, {
+					x: startX,
+					y: startY,
+					scale: 0.4 + Math.random() * 0.6,
+					rotation: Math.random() * 360,
+					opacity: opacity,
+				});
 
-                container.appendChild(butterfly);
-                animateButterfly(butterfly, rect.width, rect.height, opacity);
-            }
-        };
+				container.appendChild(butterfly);
+				animateButterfly(butterfly, rect.width, rect.height, opacity);
+			}
+		};
 
-        const animateButterfly = (
-            el: HTMLElement | Element,
-            maxX: number,
-            maxY: number,
-            baseOpacity: number,
-        ) => {
-            gsap.to(el, {
-                x: Math.random() * maxX,
-                y: Math.random() * maxY,
-                rotation: `+=${Math.random() * 180 - 90}`,
-                duration: 10 + Math.random() * 10,
-                ease: "sine.inOut",
-                onComplete: () => animateButterfly(el, maxX, maxY, baseOpacity),
-            });
+		const animateButterfly = (
+			el: HTMLElement | Element,
+			maxX: number,
+			maxY: number,
+			baseOpacity: number,
+		) => {
+			gsap.to(el, {
+				x: Math.random() * maxX,
+				y: Math.random() * maxY,
+				rotation: `+=${Math.random() * 180 - 90}`,
+				duration: 10 + Math.random() * 10,
+				ease: "sine.inOut",
+				onComplete: () => animateButterfly(el, maxX, maxY, baseOpacity),
+			});
 
-            gsap.to(el, {
-                opacity: baseOpacity * 0.5,
-                duration: 2 + Math.random() * 2,
-                repeat: -1,
-                yoyo: true,
-            });
-        };
+			gsap.to(el, {
+				opacity: baseOpacity * 0.5,
+				duration: 2 + Math.random() * 2,
+				repeat: -1,
+				yoyo: true,
+			});
+		};
 
-        const init = () => {
-            // Borboletas de fundo do manual
-            createButterflies("manual-butterfly-container", 12);
+		const init = () => {
+			// Borboletas de fundo do manual
+			createButterflies("manual-butterfly-container", 12);
 
-            // Borboletas destacadas da seção IA
-            createButterflies("ai-section-butterflies", 6, "ai-butterfly", 0.6);
-        };
+			// Borboletas destacadas da seção IA
+			createButterflies("ai-section-butterflies", 6, "ai-butterfly", 0.6);
+		};
 
-        // Função genérica para exibir toast
-        const showToast = (title: string, subtitle: string) => {
-            const toast = document.getElementById("copy-toast");
-            const titleEl = document.getElementById("toast-title");
-            const subtitleEl = document.getElementById("toast-subtitle");
-            if (!toast || !titleEl || !subtitleEl) return;
+		// Função genérica para exibir toast
+		const showToast = (title: string, subtitle: string) => {
+			const toast = document.getElementById("copy-toast");
+			const titleEl = document.getElementById("toast-title");
+			const subtitleEl = document.getElementById("toast-subtitle");
+			if (!toast || !titleEl || !subtitleEl) return;
 
-            const prevTitle = titleEl.innerText;
-            const prevSubtitle = subtitleEl.innerText;
+			const prevTitle = titleEl.innerText;
+			const prevSubtitle = subtitleEl.innerText;
 
-            titleEl.innerText = title;
-            subtitleEl.innerText = subtitle;
+			titleEl.innerText = title;
+			subtitleEl.innerText = subtitle;
 
-            toast.classList.remove("opacity-0", "translate-y-10");
-            toast.classList.add("opacity-100", "translate-y-0");
+			toast.classList.remove("opacity-0", "translate-y-10");
+			toast.classList.add("opacity-100", "translate-y-0");
 
-            setTimeout(() => {
-                toast.classList.add("opacity-0", "translate-y-10");
-                toast.classList.remove("opacity-100", "translate-y-0");
-                titleEl.innerText = prevTitle;
-                subtitleEl.innerText = prevSubtitle;
-            }, 3000);
-        };
+			setTimeout(() => {
+				toast.classList.add("opacity-0", "translate-y-10");
+				toast.classList.remove("opacity-100", "translate-y-0");
+				titleEl.innerText = prevTitle;
+				subtitleEl.innerText = prevSubtitle;
+			}, 3000);
+		};
 
-        // Função Global para Copiar e Notificar
-        (window as any).copyAndNotify = () => {
-            const pre = document.getElementById("ai-copy-text");
-            if (!pre) return;
+		// Função Global para Copiar e Notificar
+		(window as any).copyAndNotify = () => {
+			const pre = document.getElementById("ai-copy-text");
+			if (!pre) return;
 
-            navigator.clipboard.writeText(pre.innerText).then(() => {
-                showToast("Resumo Copiado!", "Pronto para a Transformação");
-            });
-        };
+			navigator.clipboard.writeText(pre.innerText).then(() => {
+				showToast("Resumo Copiado!", "Pronto para a Transformação");
+			});
+		};
 
-        // Função para Copiar Link de Avaliação
-        (window as any).copyReviewLink = () => {
-            const link = "https://g.page/r/CZzg4B41VhRREAE/review";
-            navigator.clipboard.writeText(link).then(() => {
-                showToast("Link Copiado!", "Pronto para compartilhar com seus pacientes");
-            });
-        };
+		// Função para Copiar Link de Avaliação
+		(window as any).copyReviewLink = () => {
+			const link = "https://g.page/r/CZzg4B41VhRREAE/review";
+			navigator.clipboard.writeText(link).then(() => {
+				showToast("Link Copiado!", "Pronto para compartilhar com seus pacientes");
+			});
+		};
 
-        // Inicializa quando o DOM estiver pronto
-        if (
-            document.readyState === "complete" ||
-            document.readyState === "interactive"
-        ) {
-            init();
-        } else {
-            document.addEventListener("DOMContentLoaded", init);
-        }
+		// Inicializa quando o DOM estiver pronto
+		if (
+			document.readyState === "complete" ||
+			document.readyState === "interactive"
+		) {
+			init();
+		} else {
+			document.addEventListener("DOMContentLoaded", init);
+		}
 
-        // Suporte para navegação do Astro
-        document.addEventListener("astro:after-swap", init);
-    </script>
+		// Suporte para navegação do Astro
+		document.addEventListener("astro:after-swap", init);
+	</script>
 </Layout>

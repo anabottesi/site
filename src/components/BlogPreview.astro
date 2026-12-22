@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content"
 import anaPortrait from "../assets/profissional/newAnaBlog.jpg";
+import { withBase } from "../utils/url";
 
 const allPosts = await getCollection("posts");
 const now = new Date();
@@ -29,7 +30,7 @@ import abstractImg from "../assets/abstract-psychology.svg";
                 </h3>
             </div>
             <a
-                href="/blog"
+                href={withBase("/blog")}
                 class="btn-secondary whitespace-nowrap z-10 relative"
             >
                 Ver todos os artigos
@@ -52,12 +53,12 @@ import abstractImg from "../assets/abstract-psychology.svg";
                 latestPosts.map((post) => (
                     <article class="group flex flex-col h-full">
                         <a
-                            href={`/blog/${post.slug}`}
+                            href={withBase(`/blog/${post.slug}`)}
                             class="block overflow-hidden rounded-2xl mb-6 aspect-video bg-slate-100 shrink-0"
                         >
                             {post.data.image ? (
                                 <img
-                                    src={post.data.image}
+                                    src={withBase(post.data.image)}
                                     alt={post.data.title}
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                 />
@@ -77,14 +78,14 @@ import abstractImg from "../assets/abstract-psychology.svg";
                             <span>Leitura de 5 min</span>
                         </div>
                         <h4 class="text-2xl font-bold mb-4 group-hover:text-brand-primary transition-colors shrink-0">
-                            <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+                            <a href={withBase(`/blog/${post.slug}`)}>{post.data.title}</a>
                         </h4>
                         <p class="text-brand-text/70 line-clamp-3 mb-6 flex-grow">
                             {post.data.description}
                         </p>
                         <div class="mt-auto pt-2">
                             <a
-                                href={`/blog/${post.slug}`}
+                                href={withBase(`/blog/${post.slug}`)}
                                 class="text-brand-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all"
                             >
                                 Continuar lendo <span>→</span>
